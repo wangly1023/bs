@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="21 98 629 667" width="1258" height="1334" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif"><rect x="21" y="98" width="629" height="667" fill="white"/><rect x="145.0" y="116" width="370" height="60" rx="13" fill="#E5F3FC" stroke="#8AB6D4" stroke-width="1.08"/>
+<text x="230.91" y="142.47" fill="#07568D" font-size="15.00" font-weight="700" textLength="198.19" lengthAdjust="spacingAndGlyphs">该州过去 8 周的新增住院人数</text>
+<text x="244.08" y="161.38" fill="#233E54" font-size="12.00" font-weight="400" textLength="171.83" lengthAdjust="spacingAndGlyphs">逐周计算对数水平 u = ln(1 + Y)</text>
+<polyline points="406,176 406,193.0 480,193.0 480,206" stroke="#798F9E" fill="none" stroke-linejoin="round" stroke-width="1.35" stroke-dasharray="none"/>
+<polyline points="476,202 480,207 484,202" stroke="#798F9E" fill="none" stroke-linejoin="round" stroke-width="1.35" stroke-dasharray="none"/>
+<polyline points="254,176 254,193.0 180,193.0 180,206" stroke="#798F9E" fill="none" stroke-linejoin="round" stroke-width="1.35" stroke-dasharray="none"/>
+<polyline points="176,202 180,207 184,202" stroke="#798F9E" fill="none" stroke-linejoin="round" stroke-width="1.35" stroke-dasharray="none"/>
+<rect x="51.0" y="210" width="258" height="60" rx="13" fill="#E5F3FC" stroke="#8AB6D4" stroke-width="1.08"/>
+<text x="135.00" y="236.47" fill="#07568D" font-size="15.00" font-weight="700" textLength="90.00" lengthAdjust="spacingAndGlyphs">八周对数序列</text>
+<text x="78.00" y="255.38" fill="#233E54" font-size="12.00" font-weight="400" textLength="204.00" lengthAdjust="spacingAndGlyphs">按训练期对数水平的均值和标准差缩放</text>
+<rect x="51.0" y="299" width="258" height="60" rx="13" fill="#E5F3FC" stroke="#8AB6D4" stroke-width="1.08"/>
+<text x="121.23" y="325.48" fill="#07568D" font-size="15.00" font-weight="700" textLength="117.53" lengthAdjust="spacingAndGlyphs">单层 GRU 编码器</text>
+<text x="109.41" y="344.38" fill="#233E54" font-size="12.00" font-weight="400" textLength="141.18" lengthAdjust="spacingAndGlyphs">取最后时刻的 64 维隐状态</text>
+<polyline points="180,270 180,295" stroke="#798F9E" fill="none" stroke-linejoin="round" stroke-width="1.35" stroke-dasharray="none"/>
+<polyline points="176,291 180,296 184,291" stroke="#798F9E" fill="none" stroke-linejoin="round" stroke-width="1.35" stroke-dasharray="none"/>
+<rect x="351.0" y="210" width="258" height="60" rx="13" fill="#FCE5E4" stroke="#D29696" stroke-width="1.08"/>
+<text x="406.08" y="236.47" fill="#873E4C" font-size="15.00" font-weight="700" textLength="147.84" lengthAdjust="spacingAndGlyphs">最近四周的增长特征 F</text>
+<text x="384.00" y="255.38" fill="#233E54" font-size="12.00" font-weight="400" textLength="192.00" lengthAdjust="spacingAndGlyphs">增速、增速变化、一步外推对数水平</text>
+<rect x="351.0" y="299" width="258" height="60" rx="13" fill="#FCE5E4" stroke="#D29696" stroke-width="1.08"/>
+<text x="395.17" y="325.48" fill="#873E4C" font-size="15.00" font-weight="700" textLength="169.65" lengthAdjust="spacingAndGlyphs">辅助网络 · 3 → 16 → 32</text>
+<text x="385.34" y="344.38" fill="#233E54" font-size="12.00" font-weight="400" textLength="189.31" lengthAdjust="spacingAndGlyphs">逐列标准化后编码，隐层使用 ReLU</text>
+<polyline points="480,270 480,295" stroke="#798F9E" fill="none" stroke-linejoin="round" stroke-width="1.35" stroke-dasharray="none"/>
+<polyline points="476,291 480,296 484,291" stroke="#798F9E" fill="none" stroke-linejoin="round" stroke-width="1.35" stroke-dasharray="none"/>
+<polyline points="180,359 180,376.0 260,376.0 260,389" stroke="#798F9E" fill="none" stroke-linejoin="round" stroke-width="1.35" stroke-dasharray="none"/>
+<polyline points="256,385 260,390 264,385" stroke="#798F9E" fill="none" stroke-linejoin="round" stroke-width="1.35" stroke-dasharray="none"/>
+<polyline points="480,359 480,376.0 400,376.0 400,389" stroke="#798F9E" fill="none" stroke-linejoin="round" stroke-width="1.35" stroke-dasharray="none"/>
+<polyline points="396,385 400,390 404,385" stroke="#798F9E" fill="none" stroke-linejoin="round" stroke-width="1.35" stroke-dasharray="none"/>
+<rect x="151.0" y="393" width="358" height="60" rx="13" fill="#ECE9FA" stroke="#A297CF" stroke-width="1.08"/>
+<text x="285.00" y="419.48" fill="#5E4D91" font-size="15.00" font-weight="700" textLength="90.00" lengthAdjust="spacingAndGlyphs">按特征维拼接</text>
+<text x="220.01" y="438.38" fill="#233E54" font-size="12.00" font-weight="400" textLength="219.98" lengthAdjust="spacingAndGlyphs">64 维序列表示 + 32 维辅助表示 → 96 维</text>
+<polyline points="330,453 330,504" stroke="#798F9E" fill="none" stroke-linejoin="round" stroke-width="1.35" stroke-dasharray="none"/>
+<polyline points="326,500 330,505 334,500" stroke="#798F9E" fill="none" stroke-linejoin="round" stroke-width="1.35" stroke-dasharray="none"/>
+<rect x="131.0" y="508" width="398" height="58" rx="13" fill="#E5F3FC" stroke="#8AB6D4" stroke-width="1.08"/>
+<text x="258.03" y="533.48" fill="#07568D" font-size="15.00" font-weight="700" textLength="143.94" lengthAdjust="spacingAndGlyphs">层归一化 → 线性回归</text>
+<text x="241.41" y="552.38" fill="#233E54" font-size="12.00" font-weight="400" textLength="177.18" lengthAdjust="spacingAndGlyphs">将 96 维拼接表示映射为一个标量</text>
+<polyline points="330,566 330,599" stroke="#798F9E" fill="none" stroke-linejoin="round" stroke-width="1.35" stroke-dasharray="none"/>
+<polyline points="326,595 330,600 334,595" stroke="#798F9E" fill="none" stroke-linejoin="round" stroke-width="1.35" stroke-dasharray="none"/>
+<polyline points="515,146.0 634,146.0 634,592 486,592 486,599" stroke="#086C67" fill="none" stroke-linejoin="round" stroke-width="1.4" stroke-dasharray="4 3"/>
+<polyline points="482,595 486,600 490,595" stroke="#086C67" fill="none" stroke-linejoin="round" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="544.70" y="137.20" fill="#086C67" font-size="11.50" font-weight="700" textLength="70.60" lengthAdjust="spacingAndGlyphs">保留末周 u(t)</text>
+<rect x="131.0" y="603" width="398" height="54" rx="12.959999999999999" fill="#ECE9FA" stroke="#A297CF" stroke-width="1.08"/>
+<text x="234.45" y="626.37" fill="#5E4D91" font-size="14.70" font-weight="700" textLength="191.10" lengthAdjust="spacingAndGlyphs">还原对数增量，叠加末周水平</text>
+<text x="220.06" y="645.38" fill="#233E54" font-size="12.00" font-weight="400" textLength="219.88" lengthAdjust="spacingAndGlyphs">预测对数水平 = u(t) + 反标准化后的增量</text>
+<polyline points="330,657 330,691" stroke="#798F9E" fill="none" stroke-linejoin="round" stroke-width="1.35" stroke-dasharray="none"/>
+<polyline points="326,687 330,692 334,687" stroke="#798F9E" fill="none" stroke-linejoin="round" stroke-width="1.35" stroke-dasharray="none"/>
+<rect x="131.0" y="695" width="398" height="57" rx="13" fill="#DFF4F0" stroke="#6EB4AA" stroke-width="1.08"/>
+<text x="262.50" y="719.98" fill="#086C67" font-size="15.00" font-weight="700" textLength="135.00" lengthAdjust="spacingAndGlyphs">下一周新增住院人数</text>
+<text x="219.47" y="738.88" fill="#233E54" font-size="12.00" font-weight="400" textLength="221.06" lengthAdjust="spacingAndGlyphs">预测值 = max{0, exp(预测对数水平) − 1}</text></svg>

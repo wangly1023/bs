@@ -1,0 +1,70 @@
+{
+  "torch": "2.8.0+cpu",
+  "device": "cpu",
+  "dev_sha256": "e47a9092da8552d87e50769d1007d6393e758db88751065e53d3af476f68bd2f",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "lr": 0.0003,
+  "batch": 16,
+  "epochs": 30,
+  "patience": 5,
+  "weight_decay": 0.01,
+  "clip": 1.0,
+  "delta": 1.0,
+  "created": "2026-12-16T10:18:05.838317+00:00",
+  "thresholds": {
+    "06": 43.0,
+    "12": 131.25,
+    "13": 31.5,
+    "17": 13.0,
+    "26": 12.0,
+    "36": 30.75,
+    "37": 13.0,
+    "39": 13.25,
+    "42": 46.25,
+    "48": 98.5
+  },
+  "threads": 8,
+  "model": "Qwen/Qwen3-1.7B",
+  "prompt": "根据过去八周的流感新增住院情况，预测下一周新增住院人数。",
+  "ids": [
+    [
+      100345,
+      100688,
+      99568,
+      40542,
+      9370,
+      112103,
+      93620,
+      107594,
+      99559,
+      3837,
+      104538,
+      16872,
+      105309,
+      93620,
+      107594,
+      104346,
+      1773
+    ]
+  ],
+  "dim": 2048,
+  "dtype": "torch.bfloat16",
+  "transformers": "4.57.3",
+  "params": 1720574976,
+  "packing": "isolated last positions with identical rotary indices and causal 4D masks",
+  "groups": [
+    "M3",
+    "M4",
+    "M4-S"
+  ],
+  "trainable": {
+    "M3": 217665,
+    "M4": 218273,
+    "M4-S": 218273
+  },
+  "shared_init_checked": true
+}

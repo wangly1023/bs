@@ -1,0 +1,761 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% 吉林大学本科毕业论文（设计）参考模板。单文件，使用 XeLaTeX 连续编译 2–3 次。
+% 封面个人资料、成绩与独立测试表留空。理论推导和实验图表均在本文件内。
+\documentclass[UTF8,a4paper,zihao=-4,fontset=fandol]{ctexart}
+
+% ===== 个人信息及排版开关 =====
+\newcommand{\TitleA}{基于早期指数增长特征与大语言模型的}
+\newcommand{\TitleB}{流感住院人数短期预测研究} % 单行题目时留空 {}
+\newcommand{\StudentName}{}
+\newcommand{\StudentID}{}
+\newcommand{\MajorName}{数学与应用数学}
+\newcommand{\GradeName}{2023级本科}
+\newcommand{\GradYear}{2027}
+\newcommand{\AdvisorName}{}
+\newcommand{\AdvisorRank}{}
+\newcommand{\UnitLabel}{所在学院} % 原稿为“学习中心”
+\newcommand{\UnitName}{数学学院}
+\newcommand{\ScoreValue}{}
+\newcommand{\SubmitDate}{2027年\quad 月\quad 日}
+\newcommand{\HeaderText}{吉林大学本科教育\GradYear 届本科生毕业设计（论文）}
+\newif\ifEnglishAbstract
+\EnglishAbstracttrue % 改为 \EnglishAbstractfalse 可按原稿省略英文摘要
+
+% ===== 版式 =====
+\usepackage[left=3.18cm,right=3.18cm,top=2.54cm,bottom=2.54cm,
+ headheight=1.5cm,footskip=1.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,bm,graphicx,booktabs,caption,fancyhdr,lastpage}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{244359}
+\definecolor{marine}{HTML}{006D65}
+\definecolor{rust}{HTML}{A54A2F}
+\definecolor{rulecolor}{HTML}{CBD8DD}
+\definecolor{wash}{HTML}{EAF3F2}
+\newcommand{\mA}{\mathrm{MAE}}
+\newcommand{\diff}{\mathrm{d}}
+\newcommand{\Tsize}{\zihao{5}\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{5pt}}
+\newcommand{\tabnote}[1]{\par\vspace{2pt}\noindent\begin{minipage}{.98\linewidth}\zihao{-5}\linespread{1.18}\selectfont #1\end{minipage}}
+\newcommand{\bpage}{\par\newpage}
+\newcommand{\plotfont}{\zihao{-5}\sffamily}
+
+\setlength{\textfloatsep}{11pt}
+\setlength{\intextsep}{10pt}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{3pt}
+\raggedbottom
+\usepackage[unicode,hidelinks]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\hypersetup{pdftitle={\TitleA\TitleB},pdfauthor={\StudentName}}
+\graphicspath{{./pic/}}
+\linespread{1.5}
+\setlength{\parindent}{2em}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{2}
+\ctexset{
+ contentsname={目\quad 录},
+ section={format=\centering\heiti\zihao{3},name={第,章},number=\arabic{section},
+ aftername=\quad,beforeskip=1\baselineskip,afterskip=1\baselineskip},
+ subsection={format=\heiti\zihao{-4}},
+ subsubsection={format=\heiti\zihao{-4}}}
+\renewcommand{\refname}{参考文献}
+\fancyhf{}
+\fancyhead[C]{\songti\zihao{5}\HeaderText}
+\newcommand{\Chapter}[1]{\clearpage\section{#1}}
+\newcommand{\BackTitle}[2]{\clearpage\phantomsection
+  \addcontentsline{toc}{section}{#1}\section*{#2}}
+\allowdisplaybreaks
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+\renewcommand{\thefigure}{\thesection-\arabic{figure}}
+\renewcommand{\thetable}{\thesection-\arabic{table}}
+\renewcommand{\theequation}{\thesection-\arabic{equation}}
+\captionsetup{font=small,labelsep=quad,hypcap=false}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{example}[theorem]{例}
+\renewcommand{\proofname}{证明}
+\newcommand{\Field}[1]{\underline{\makebox[4.1cm][c]{\strut #1}}}
+\newcommand{\TitleLine}[1]{\underline{\makebox[11.4cm][c]{\heiti\zihao{3}\strut #1}}}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+% 同目录放置 JLU.pdf 或 JLU.png 即可替换文字校名。
+\IfFileExists{JLU.pdf}{\includegraphics[width=.8\linewidth,height=3cm,keepaspectratio]{JLU.pdf}}{%
+\IfFileExists{JLU.png}{\includegraphics[width=.8\linewidth,height=3cm,keepaspectratio]{JLU.png}}{%
+{\kaishu\fontsize{44}{54}\selectfont 吉\enspace 林\enspace 大\enspace 学}}}\par
+\vspace{1.2cm}
+{\heiti\fontsize{35}{46}\selectfont 本科生毕业论文（设计）\par}
+\vspace{2.6cm}
+\begin{tabular}{@{}r@{\hspace{.4cm}}c@{}}
+{\heiti\zihao{3}中文题目}&\TitleLine{\TitleA}\\[.35cm]
+\ifx\TitleB\empty\else &\TitleLine{\TitleB}\\\fi
+\end{tabular}\par
+\vfill
+{\zihao{4}\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}r@{\ }lc@{\ }l@{}}
+学生姓名：&\Field{\StudentName}&专\quad 业：&\Field{\MajorName}\\
+层次年级：&\Field{\GradeName}&学\quad 号：&\Field{\StudentID}\\
+指导教师：&\Field{\AdvisorName}&职\quad 称：&\Field{\AdvisorRank}\\
+\UnitLabel：&\Field{\UnitName}&成\quad 绩：&\Field{\ScoreValue}
+\end{tabular}\par}
+\vspace{1.8cm}
+\hfill{\heiti\zihao{-2}\SubmitDate}\par
+\vspace{1cm}
+\end{titlepage}
+
+\hypersetup{pageanchor=true}
+\pagenumbering{Roman}
+\pagestyle{fancy}
+\begin{center}{\heiti\zihao{-2}摘\qquad 要}\end{center}
+
+
+本文研究如何利用近期增长信息预测下一周流感新增住院人数。由经典 SIR 模型的早期指数近似出发，本文将感染发生率按周积分，推导局部增长特征，并在固定住院比例和忽略入院延迟等假设下给出理想周均值的一步外推上界。对采用层归一化与线性回归头的模型，本文进一步说明，直接预测对数水平与预测对数增量后加回本周水平具有不同的输出范围。
+
+选用美国十州的流感住院数据，以连续八周预测下一周。训练集含 1,180 个州周，验证集含 520 个州周。本文设置三个基准，分别在普通门控循环单元（GRU）与接入冻结 Qwen3-1.7B 的系统中，交叉比较三种输入表示和两种预测目标。六对网络改用对数增量后，验证平均绝对误差均降低。在三个共同随机种子下，普通 GRU 加入增长特征后的平均降幅由水平预测的 21.38 人缩小至增量预测的 4.05 人。冻结 Qwen 系统中，加入增长特征后两种目标的总体误差均未降低。
+
+进一步对普通 GRU 的十个种子作分组分析。对于无辅助分支的模型，改用增量预测后，约 92.1\% 的总绝对误差净降幅来自 80 个州周。这些窗口的末周人数超过本州训练窗口末周人数的最大值。结果提示，比较增长信息的两种用法时，需要同时考察住院规模及大误差的集中程度。该分组来自验证后的探索，结论尚待独立流感季检验。
+
+\par\medskip
+\noindent{\heiti 关键词：}流感住院人数，指数增长，对数增量，门控循环单元，大语言模型
+\ifEnglishAbstract
+\clearpage
+\begin{center}{\bfseries\zihao{-2}Abstract}\end{center}
+\begingroup\linespread{1.26}\selectfont
+
+
+We study two ways of using recent growth to forecast weekly influenza hospital admissions. Starting from the early exponential approximation of the susceptible--infectious--removed model, we derive local growth features and a one-step upper bound on ideal weekly means under explicit observation assumptions. We also show how a linear readout with layer normalization constrains forecasts of log levels and log increments differently.
+
+Eight weeks of observations from each of ten US states are used to forecast the following week. We train on 1,180 state-weeks and validate on 520. Alongside three baselines, we compare three input representations and two targets in a gated recurrent unit (GRU) and a GRU connected to frozen Qwen3-1.7B. Predicting log increments lowered validation mean absolute error in all six pairs. Across three matched seeds, adding growth features to the GRU reduced mean absolute error by 21.38 admissions for level prediction and 4.05 for increment prediction. For the frozen Qwen system, adding these features did not reduce overall error under either target.
+
+An exploratory analysis across ten seeds showed that 80 state-weeks accounted for 92.1\% of the net reduction in total absolute error when the GRU without auxiliary features switched to increments. In these windows, the most recent admission count exceeded the maximum at the same input position in that state's training windows. The concentration of gains at high admission levels warrants evaluation in a separate season.
+
+\par\medskip\noindent\textbf{Keywords:} influenza hospital admissions, exponential growth, log increments, gated recurrent unit, large language model
+\par\endgroup
+\fi
+\clearpage
+\begingroup\linespread{1.09}\selectfont
+\tableofcontents
+\endgroup
+\clearpage
+\pagenumbering{arabic}
+\fancyfoot[C]{\songti\zihao{-5}第 \thepage\ 页\quad 共 \pageref*{LastPage} 页}
+% ===== 正文第一章 =====
+\section{绪论}
+\subsection{研究背景与问题的提出}
+流感住院人数的短期变化既与当前住院规模有关，也与近期增长速度有关。例如，两个地区本周均新增住院 $1\,000$ 人，两周前分别为 $500$ 人和 $900$ 人。若直接延续本周人数，两地下一周的预测值相同。若近期的平均增长速度能够持续，两地下一周的新增人数则分别约为 $1\,414$ 人和 $1\,054$ 人。两种预测之间的差距，来自对过去两周增长过程的不同处理。
+
+
+当本周人数远高于以往水平时，模型还要处理数值范围的变化。直接输出下周人数的模型需要从八周记录中重建当前的量级。若先预测相对变化，再用本周实测值还原人数，当前水平便直接参与输出。输入端的增长特征也含有本周水平。这两种做法能否同时带来收益，取决于它们在具体模型中各自解决了什么困难。
+本文研究每个州在一个报告周内新发生的流感住院事件数。它与某一时点仍在医院接受治疗的人数具有不同含义。即使已知本周入院人数，在缺少出院及住院时长信息的情况下，也不能直接推出床位占用量。因此，下文将预测目标限定为下一周新增住院人数，以明确预测结果的实际含义。
+
+\subsection{相关研究进展}
+Kermack 与 McKendrick 提出的经典传染病模型\cite{km1927}为理解流行初期的增长提供了动力学基础。当易感人数在短期内变化较小时，感染人数可以近似按指数规律变化。Wallinga 与 Lipsitch\cite{wl2007}指出，从增长率推及再生数还需要关于代际间隔分布的信息。Obadia 等\cite{obadia}整理了从疫情数据估计再生数的多种方法，其中包括利用指数增长阶段的估计方法。这些研究提示，短期增长率本身可作为刻画变化的量，但其流行病学解释受到观测方式和模型假设的限制。
+
+本文题目中的“早期”指指数增长近似的理论来源。本文把该近似推广到随时间移动的局部窗口，随每个预测时点重新计算增长率。研究覆盖所选流感季的全部目标周，保留增长放缓、持平和下降阶段，以考察这一近似在不同条件下的适用范围。
+
+\bpage
+在流感住院预测方面，Mellor 等\cite{mellor}用分层广义加性模型预测英格兰不同地区的新增住院人数。Mathis 等\cite{mathis}评估了美国 FluSight 项目转向实验室确诊流感住院目标后两个流感季的预测表现。Ray 等\cite{ray}提出的 Flusion 综合多种数据来源开展流感预测。上述研究分别关注地区异质性、跨季评估和多源数据利用。本文聚焦于较窄的情形：在同一地区、相同历史长度及相同提前量下，比较对已有住院序列的不同处理方式。
+
+引入大语言模型为处理异质信息提供了另一种思路。Du 等\cite{du}提出的 PandemicLLM 将时序信息与公共卫生政策等文本信息共同用于传染病预测。Chen 等\cite{chen}利用图结构描述多地区联系，Li 等\cite{li}研究了微调语言模型对流感样病例预测的作用。若一个模型同时接收了更多观测并改变了网络结构，仅比较最终误差，便难以分清增益来自额外信息还是网络本身。Tan 等\cite{tan}在时间序列预测中对语言模型组件进行了替换与移除实验，其结果说明，有必要在相同预测任务下保留不含大语言模型的对照。基于这一考虑，本文对所有样本使用相同的文本提示，不额外输入随州和周变化的政策或监测文本。
+
+\subsection{研究内容与论文结构}
+本文利用各州过去八周的新增住院人数，逐周预测下一周的新增住院人数。在普通 GRU 与 GRU 接冻结 Qwen3-1.7B 两条路径中，输入端均可从末四周提取局部对数增长率、增长率变化和一步指数外推值的对数水平，组成增长特征 $F_t$。输出端可直接预测下周对数水平，也可预测对数增量，再加回末周对数水平。增长特征与增量还原都利用了末周水平，其收益能否叠加有待检验。
+
+本文考察三个问题。第一，固定网络与目标，加入 $F_t$ 能否降低平均绝对误差？原定主比较为冻结 Qwen 水平预测下的 M4 减 M3。另以末四周二次趋势 $Q_t$ 为参照，比较两种表示。第二，固定网络与输入，预测对数增量并加回末周水平能否降低误差？第三，改变预测目标后，增长分支的作用如何变化？
+
+为解释全季平均差异，本文进一步按增长阶段和目标周分析误差。观察验证结果后，本文又以各州训练窗口中末周人数的最大值为阈值，对末周人数超过本州阈值的窗口作探索性分析，考察这些窗口对总体误差改善的贡献。
+
+第二章讨论周观测的指数近似、一步外推上界与预测输出范围。第三章介绍两条预测路径，第四章给出实验设计，第五章比较验证误差并分析其分布，第六章归纳结论。补充材料报告稳健性检验和分组结果。
+
+% ===== 正文第二章 =====
+\Chapter{数学基础与局部增长特征}
+\subsection{SIR 模型与早期指数近似}
+以周为时间单位，连续时间记为 $v$。在封闭、均匀混合的人群中，分别以 $S(v),I(v),R(v)$ 表示易感者、感染者和移出者人数。设传播率 $\beta$ 和移出率 $\gamma$ 为正常数，经典 SIR 模型\cite{km1927}为
+\begin{equation}\label{eq:sir}
+\begin{cases}
+S'(v)=-\beta S(v)I(v)/N,\\
+I'(v)=\beta S(v)I(v)/N-\gamma I(v),\\
+R'(v)=\gamma I(v).
+\end{cases}
+\end{equation}
+将三式相加得 $(S+I+R)'=0$，故 $N=S(0)+I(0)+R(0)$ 保持不变。若初始易感人数和感染人数均为正，则在解存在的有限时间内，
+\[
+S(v)=S(0)\exp\left(-\frac{\beta}{N}\int_0^v I(w)\,\diff w\right),\qquad
+I(v)=I(0)\exp\left(\int_0^v g(w)\,\diff w\right),
+\]
+其中 $g(v)=\beta S(v)/N-\gamma$。两者均保持为正，因而可以研究对数增长率。由式~\eqref{eq:sir} 可得
+\begin{equation}\label{eq:igr}
+(\log I)'=g(v),\qquad
+g'(v)=-\frac{\beta^2}{N^2}S(v)I(v)<0.
+\end{equation}
+这说明即使 $\beta,\gamma$ 固定，感染者的瞬时增长率也会随易感人数下降而减小。它的符号取决于有效再生数 $\mathcal R_e(v)=\beta S(v)/(\gamma N)$ 是否超过 $1$。
+
+在流行早期，若 $S(v)$ 在所考察的短区间内与 $S_0=S(0)$ 相差很小，取 $r=\beta S_0/N-\gamma$，则 $I(v)\approx I(0)e^{rv}$。这一步近似的误差可以直接表示为
+\begin{equation}
+\log I(v)-\log I(0)-rv=\frac{\beta}{N}\int_0^v\!\bigl(S(w)-S_0\bigr)\,\diff w .
+\end{equation}
+若 $|S(w)-S_0|\leq\varepsilon N$，则上式绝对值不超过 $\beta\varepsilon v$。相同推导可将起点换为任一时刻。局部近似的精度同时受到易感人数变化和观察时长的影响，不能据此把同一增长率延用至整个流感季。
+
+\bpage
+\subsection{从感染发生过程到周新增住院人数}
+感染人数 $I(v)$ 是某时刻的存量，而住院数据统计一段时间内新发生的入院事件。为连接这两类量，定义新感染发生率
+\[
+c(v)=\frac{\beta S(v)I(v)}{N}.
+\]
+令第 $j$ 周表示区间 $(j-1,j]$，则该周新感染人数为
+\begin{equation}
+C_j=\int_{j-1}^{j}c(v)\,\diff v=S(j-1)-S(j).
+\end{equation}
+在住院比例 $\rho>0$ 固定、暂不考虑感染至入院延迟的条件下，记理想的周新增住院均值为 $\mu_j$，观测值为 $Y_j$，写作
+\begin{equation}\label{eq:obs}
+\mu_j=\rho C_j,\qquad Y_j=\mu_j+\eta_j,\qquad \mathbb E(\eta_j)=0 .
+\end{equation}
+式~\eqref{eq:obs} 仅用于说明观测均值与新感染发生率的联系，并未对 $\eta_j$ 施加正态性或独立性假设。实际住院数据还会受到就医行为、入院延迟和数据修订的影响。本文不利用该方程拟合潜在感染人数或住院比例。
+
+\subsection{由连续指数变化到离散周增长率}
+在 $S(v)$ 变化缓慢的区间内，$c(v)$ 与 $I(v)$ 近似成正比。若相邻两周内 $c(v)=Ce^{rv}$，其中 $C>0$，将后一周的积分变量平移一周可得
+\begin{equation}\label{eq:shift}
+\mu_{j+1}=\rho\int_{j-1}^{j}c(v+1)\,\diff v
+=e^r\rho\int_{j-1}^{j}c(v)\,\diff v=e^r\mu_j .
+\end{equation}
+因此，相邻周均值的对数差为 $r$。若同一增速维持两次周变化，则 $r=(\log\mu_t-\log\mu_{t-2})/2$。未知的固定比例 $\rho$ 在均值比中抵消，从而可以直接用周观测的相对变化构造特征。
+
+为处理零计数，本文取 $u_t=\log(1+Y_t)$，其中 $\log$ 是自然对数。即使理想均值满足 $\mu_{j+1}=e^r\mu_j$，加一变换也会造成偏移：
+\[
+\log\frac{1+\mu_{j+1}}{1+\mu_j}-r
+=\log\frac{\mu_j+e^{-r}}{\mu_j+1}.
+\]
+当 $r>0$ 时，该差为负。当 $r<0$ 时，该差为正。在均值较大时偏移趋近于零。因而低计数时的平滑增长率应解释为观测序列的特征，不能直接视为传播参数的估计。
+
+\bpage
+\subsection{三项增长特征及其离散表示}
+令 $d_t=u_t-u_{t-1}$ 表示最近一次单周对数增量。本文在每个预测时点用最近两次增量的均值刻画局部增长速度，定义
+\begin{align}
+\hat r_t&=\frac{u_t-u_{t-2}}{2}=\frac{d_t+d_{t-1}}{2},\label{eq:rt}\\
+\Delta\hat r_t&=\hat r_t-\hat r_{t-1}=\frac{d_t-d_{t-2}}{2}.\label{eq:dr}
+\end{align}
+式~\eqref{eq:dr} 的最后一个等号源自相邻两个窗口共用 $d_{t-1}$。$\Delta\hat r_t<0$ 表示平滑后的平均增速下降。如果 $\hat r_t$ 仍为正，则过去两周总体仍在上升。反过来，$\Delta\hat r_t=0$ 只能推出 $d_t=d_{t-2}$，不能推出连续三个增量全部相同。
+
+若将 $\hat r_t$ 延续一步，得到人数尺度的指数外推值
+\begin{equation}\label{eq:e}
+m_{t+1}=\max\{0,\exp(u_t+\hat r_t)-1\}.
+\end{equation}
+第三个输入量采用 $m_{t+1}$ 的对数水平，与前两项共同构成
+\begin{equation}
+F_t=(\hat r_t,\Delta\hat r_t,\log(1+m_{t+1}))^\top,
+\quad \log(1+m_{t+1})=\max\{0,u_t+\hat r_t\}.
+\end{equation}
+虽然 $m_{t+1}$ 的下标指向未来，式~\eqref{eq:e} 只使用截至第 $t$ 周已知的观测。模型的完整历史窗口包含八周，计算 $F_t$ 只需要最后四周。
+
+
+当 $u_t+\hat r_t\geq0$ 时，第三项与第一项之差恰为 $u_t$。此时 $F_t$ 与 $(u_t,\hat r_t,\Delta\hat r_t)^\top$ 可以相互线性变换。验证期仅 12 个窗口满足 $u_t+\hat r_t<0$。因此大多数窗口的增长分支也直接携带末周水平，这为比较输入分支和输出端加回 $u_t$ 的关系提供了依据。
+\begin{example}[规模相同而增长形态不同]
+考虑下列两条构造序列，列出的数值为连续四周的新增住院人数。两条序列的末周和两周前人数相同，因而其增长率及一步外推值相同。
+\end{example}
+\begin{center}
+\Tsize
+\begin{tabular}{crrrrcr}
+\toprule
+序列 & $Y_{t-3}$ & $Y_{t-2}$ & $Y_{t-1}$ & $Y_t$ & $\hat r_t$ & $\Delta\hat r_t$\\
+\midrule
+甲 & 399 & 499 & 599 & 999 & 0.3466 & $+0.1438$\\
+乙 & 299 & 499 & 899 & 999 & 0.3466 & $-0.2027$\\
+\bottomrule
+\end{tabular}
+\end{center}
+两条序列均给出 $m_{t+1}=1000\sqrt{2}-1$。但甲的前一窗口增速为 $\log(1.5)/2$，乙的前一窗口增速为 $\log(3)/2$。第二项保留了前后变化的差异。该差异能否预示下一周的变化，仍取决于历史增速对未来的解释力。
+
+\bpage
+\subsection{对数曲率与一步外推上界}
+下面回到常参数非线性 SIR 模型。上一节的指数外推保持近期增速不变。如果相邻两周均值之比持续下降，就需要判断这种外推值与下一周均值的大小关系。由于住院观测对应新感染流量，需先考察 $c(v)$ 的对数曲率。
+
+\begin{proposition}\label{prop:upper}
+设式~\eqref{eq:sir} 与式~\eqref{eq:obs} 成立，$S,I>0$。若从第 $t-2$ 周起点到第 $t+1$ 周终点，即在 $[t-3,t+1]$ 内始终有 $\mathcal R_e(v)\geq1/2$，则
+\begin{equation}\label{eq:upper}
+ \mu_{t+1}\leq \mu_t\sqrt{\mu_t/\mu_{t-2}} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+对 $c(v)=\beta S(v)I(v)/N$ 取对数。由式~\eqref{eq:sir}，
+\begin{align*}
+(\log c)'&=\frac{S'}{S}+\frac{I'}{I}=\frac{\beta}{N}(S-I)-\gamma,\\
+(\log c)''&=\frac{\beta}{N}(S'-I')
+=-\frac{\beta I}{N}\left(2\frac{\beta S}{N}-\gamma\right)\leq0 .
+\end{align*}
+因此 $(\log c)'$ 非增。令 $q(v)=c(v+1)/c(v)$，则在 $[t-3,t]$ 上，
+\[
+(\log q)'(v)=(\log c)'(v+1)-(\log c)'(v)\leq0.
+\]
+由 $q(v)>0$ 得 $q$ 非增。对 $j=t-2,t-1,t$，将后一周的积分平移一周可得
+\begin{equation}
+\frac{\mu_{j+1}}{\mu_j}
+=\frac{\int_{j-1}^{j}q(v)c(v)\,\diff v}{\int_{j-1}^{j}c(v)\,\diff v}.
+\end{equation}
+右端为第 $j$ 周内 $q$ 关于正权重 $c$ 的平均值，介于 $q(j)$ 和 $q(j-1)$ 之间。后一周该平均值的上界不超过前一周的下界。记 $a_j=\mu_j/\mu_{j-1}$，便有 $a_{t+1}\leq a_t\leq a_{t-1}$。因各项均为正，
+\[
+a_{t+1}\leq\sqrt{a_ta_{t-1}}=\sqrt{\mu_t/\mu_{t-2}} .
+\]
+两边乘以 $\mu_t$ 即得结论。
+\end{proof}
+式~\eqref{eq:upper} 约束的是未做加一变换的理想均值。阈值 $1/2$ 控制发生率的对数曲率，感染存量的增长阈值仍为 $1$。命题中的条件涉及未来一周，无法仅由过去观测增速放缓推出。它为考察外推误差提供了动机，却不能直接决定神经网络误差的方向。
+
+\bpage
+
+\subsection{水平与增量预测的输出范围}
+令 $X_t=(u_{t-7},\ldots,u_t)^\top$。直接预测水平与先预测增量再还原水平可写为
+\begin{equation}\label{eq:two}
+ \widehat u_{t+1}^{\,\mathrm{lev}}=f(X_t),\qquad
+ \widehat u_{t+1}^{\,\mathrm{inc}}=u_t+g(X_t).
+\end{equation}
+允许任意实值函数时，取 $g(X_t)=f(X_t)-u_t$ 即可互换两种表示。令 $\widehat d_{t+1}=g(X_t)$，则人数预测为
+\begin{equation}\label{eq:restore}
+ \widehat Y_{t+1}=\max\{0,(1+Y_t)e^{\widehat d_{t+1}}-1\}.
+\end{equation}
+取 $\widehat d_{t+1}=0$ 得到末周延续，取 $\widehat d_{t+1}=\hat r_t$ 得到指数外推。下面考察第三章实际采用的受限函数类。
+
+\begin{proposition}\label{prop:bound}
+设参数固定且有限，各模型的标准化输出均为 $\hat z=w^\top\operatorname{LN}(h)+b$。水平和增量模型分别以 $\mu_u+s_u\hat z$ 和 $u_t+\mu_d+s_d\hat z$ 还原对数水平，其中 $s_u,s_d>0$。存在与输入无关的有限常数 $C_u,C_d$，使得
+\begin{equation}\label{eq:bound}
+ \widehat u^{\rm lev}_{t+1}\leq\mu_u+s_uC_u,\qquad
+ \big|\widehat u^{\rm inc}_{t+1}-u_t-\mu_d\big|\leq s_dC_d .
+\end{equation}
+\end{proposition}
+\begin{proof}
+记 $h\in\mathbb R^p$，$v=h-\bar h\mathbf1$，层归一化的缩放和平移向量为 $a,c$，稳定常数 $\varepsilon>0$。则
+\[
+ \operatorname{LN}(h)=a\odot\frac{v}{\sqrt{\|v\|_2^2/p+\varepsilon}}+c,\qquad
+ \frac{\|v\|_2}{\sqrt{\|v\|_2^2/p+\varepsilon}}\leq\sqrt p .
+\]
+由柯西不等式，$|\hat z|\leq\sqrt p\,\|w\odot a\|_2+|w^\top c+b|$。分别以两个模型的右端为 $C_u,C_d$，代入还原式即得结论。
+\end{proof}
+水平模型的人数上界为 $\max\{0,\exp(\mu_u+s_uC_u)-1\}$。增量模型的预测范围则随 $u_t$ 平移。若人数还原时未发生截断，就有
+\[
+ e^{\mu_d-s_dC_d}\leq \frac{1+\widehat Y_{t+1}^{\,\mathrm{inc}}}{1+Y_t}
+ \leq e^{\mu_d+s_dC_d}.
+\]
+由此可见，增量模型限制的是加一平滑后的增长倍数。理论上界可能很宽，无法据此判断模型在观测范围内是否接近上限，也不能保证增量模型误差更小。第五章分别检查两类模型在不同住院规模下的表现。
+% ===== 正文第三章 =====
+\Chapter{基于增长信息的预测模型}
+\subsection{历史序列与辅助分支}
+为区分利用历史信息的不同方式，本文让所有神经网络使用相同的八周输入。在训练集上计算下一周对数水平的均值 $\mu_u$ 和标准差 $s_u$，将窗口中的每个 $u_j$ 变换为 $x_j=(u_j-\mu_u)/s_u$。用单层门控循环单元（GRU）\cite{cho}从早到晚更新隐藏状态。对 $j=t-7,\ldots,t$，记重置门和更新门分别为 $p_j$ 和 $z_j$，则
+\begin{align}
+p_j&=\sigma(W_p x_j+U_p h_{j-1}+b_p),\\
+z_j&=\sigma(W_z x_j+U_z h_{j-1}+b_z),\\
+\widetilde h_j&=\tanh\!\left(W_hx_j+b_h+p_j\odot(U_hh_{j-1}+b'_h)\right),\\
+h_j&=z_j\odot h_{j-1}+(1-z_j)\odot\widetilde h_j .
+\end{align}
+这里 $\sigma$ 为 Sigmoid 函数，$\odot$ 为逐元素乘积，$h_{t-8}=0$。重置门调节旧状态对候选信息的影响，更新门调节保留旧状态的比例。每个输入窗口独立初始化，最后得到 $h_t\in\mathbb R^{64}$。
+
+辅助分支对 $F_t$ 或 $Q_t$ 的三个分量逐列标准化。以 $a_t$ 表示标准化结果，用两层全连接网络映射为
+\begin{equation}
+b_t=W_2\operatorname{ReLU}(W_1a_t+b_1)+b_2,
+\quad W_1\in\mathbb R^{16\times3},\quad W_2\in\mathbb R^{32\times16}.
+\end{equation}
+将最终隐藏状态与 $b_t$ 按特征维拼接，得到 $v_t=[h_t;b_t]\in\mathbb R^{96}$。无辅助分支组以零向量代替 $b_t$。这样两组进入回归头的宽度一致，但有分支组多出 $608$ 个可训练参数。$F_t$ 与 $Q_t$ 使用相同的辅助网络结构，分别训练。
+
+普通 GRU 组对 $v_t$ 进行层归一化（Layer Normalization），再经线性回归头得到标量 $\widehat z=w^\top\operatorname{LN}(v_t)+b$。此处 $\widehat z$ 为标准化标签的预测值，与递推式中的更新门 $z_j$ 含义不同。网络输出的含义取决于采用水平标签还是增量标签。
+
+还可从信息来源理解这个对照。由于 $F_t$ 是 $X_t$ 的确定函数，给定完整历史后，任意事件 $Y_{t+1}\in B$ 均满足
+\[
+\Pr(Y_{t+1}\in B\mid X_t,F_t)=\Pr(Y_{t+1}\in B\mid X_t).
+\]
+但 $h_t$ 是学习得到的历史摘要，未必完整保留了局部斜率。辅助分支可以使回归头直接利用这些量，进而改变有限样本下的拟合效果。
+
+\bpage
+\subsection{冻结大语言模型的连续输入接口}
+本文选用 Qwen3-1.7B 作为冻结的语言模型底座\cite{qwen}。将 $v_t$ 投影为与词嵌入等宽的向量 $p_t^\ast=W_\ast v_t+b_\ast\in\mathbb R^{2048}$。固定提示为“根据过去八周的流感新增住院情况，预测下一周新增住院人数。”按本实验分词配置，提示对应 17 个文本词元。将 $p_t^\ast$ 作为一个连续数值词元置于末尾，得到长度为 18 的嵌入序列。
+\begin{center}
+\begin{tikzpicture}[font=\plotfont, every node/.style={align=center},
+ block/.style={draw=ink,rounded corners=2pt,minimum height=8mm,text width=25mm,inner sep=2pt,fill=white},
+ edge/.style={->,>=stealth,draw=ink,line width=.62pt}]
+\node[block] (x) at (0,0) {八周对数水平};
+\node[block] (f) at (0,-1.24) {辅助输入或零};
+\node[block] (g) at (3.6,0) {GRU\\64 维};
+\node[block] (b) at (3.6,-1.24) {特征编码或零\\32 维};
+\node[block,fill=wash] (v) at (7.2,-.62) {特征拼接\\96 维};
+\node[block] (r) at (10.8,0) {直接回归头};
+\node[block] (y) at (10.8,-1.24) {投影至 2048 维};
+\node[block] (p) at (0,-2.85) {固定文本提示\\17 个词元};
+\node[block,fill=wash] (a) at (3.6,-2.85) {按序列维拼接\\18 个词元};
+\node[block] (l) at (7.2,-2.85) {冻结 Qwen\\取末位置};
+\node[block] (o) at (10.8,-2.85) {回归头};
+\draw[edge](x)--(g);\draw[edge](f)--(b);\draw[edge](b.east)--(v.west);\draw[edge](g.east)--(v.west);
+\draw[edge](v.east)--(r.west);\draw[edge](v.east)--(y.west);
+\draw[edge](p)--(a);\draw[edge](a)--(l);\draw[edge](l)--(o);
+\draw[edge](y.south)--(10.8,-1.98)-|(a.north);
+\end{tikzpicture}
+\captionof{figure}{普通 GRU 与冻结 Qwen 的两条预测路径}\label{fig:arch}
+\end{center}
+如图~\ref{fig:arch} 所示，前端拼接增加表示的宽度，输入 Qwen 前的拼接增加序列长度。八周的先后关系由 GRU 编码。Qwen 不会依次读入八个周人数，也不生成描述未来住院人数的文字。令 $P$ 表示固定提示嵌入，$\mathcal Q$ 表示冻结底座，计算
+\begin{equation}
+H_{\mathrm{last}}=\mathcal Q([P;p_t^\ast])_{\mathrm{last}},\qquad
+\widehat z=w^\top\operatorname{LN}(H_{\mathrm{last}})+b .
+\end{equation}
+由于数值词元位于最后位置，该位置能同时利用提示和数值表示。对不同样本保持提示一致，可避免随周变化的文本提供额外信息。预测差异来自数值输入和训练所得参数。
+
+
+在冻结底座的实验中，优化器仅更新前端、投影和回归头，训练时梯度仍通过底座传回前端。对于所有样本，提示嵌入 $P$ 相同。给定模型参数，整个语言模型接口可视为从 $v_t$ 到末位置表示的固定映射。该设计可以检验更换预测路径后特征收益是否延续，无法单独估计语言预训练的贡献。
+按上述维度，GRU 的门参数含两套偏置，共 $3\times64\times(1+64+2)=12\,864$ 个。普通组加上归一化和读出层共有 13,153 个可训练参数，接入冻结 Qwen 后，投影层、归一化和读出层使总数增至 217,665 个。再接入增长分支，两者分别达到 13,761 和 218,273 个。冻结底座的参数未包括在内，但其前向计算仍有开销。
+
+\bpage
+
+\subsection{监督目标、损失尺度与人数还原}
+训练集中的下一周对数水平和对数增量分别记作 $u_{t+1}$ 和 $d_{t+1}$。其均值、标准差为 $(\mu_u,s_u)$ 与 $(\mu_d,s_d)$。两个目标使用相同的八周输入，输出按照表~\ref{tab:targets} 还原。
+
+\begin{center}
+\captionof{table}{训练标签与输出还原}\label{tab:targets}
+\Tsize
+\begin{tabular}{lll}
+\toprule
+目标 & 训练标签 $z$ & 还原后的 $\widehat u_{t+1}$\\
+\midrule
+对数水平 & $(u_{t+1}-\mu_u)/s_u$ & $\mu_u+s_u\widehat z$\\
+标准化增量 D & $(d_{t+1}-\mu_d)/s_d$ & $u_t+\mu_d+s_d\widehat z$\\
+
+\bottomrule
+\end{tabular}
+\end{center}
+
+训练期有 $\mu_u=4.39736$，$s_u=1.53626$，$\mu_d=-0.02034$，$s_d=0.42095$。所有组均取 $\widehat Y_{t+1}=\max\{0,\exp(\widehat u_{t+1})-1\}$。当模型的标准化输出为零时，水平组回到训练期对数水平的平均值，增量组则在本周实测人数基础上作小幅调整。即使网络输出相同，两种还原路径给出的基准预测也有区别。
+
+令 $e_z=\widehat z-z$，训练采用阈值为 1 的 Huber 损失\cite{huber}：
+\begin{equation}
+L(e_z)=\begin{cases}
+e_z^2/2,& |e_z|\leq1,\\
+|e_z|-1/2,& |e_z|>1.
+\end{cases}
+\end{equation}
+
+令 $\epsilon=\widehat u_{t+1}-u_{t+1}$。水平组满足 $e_z=\epsilon/s_u$，增量组满足 $e_z=\epsilon/s_d$。例如，$|\epsilon|=0.8$ 时，增量组已进入损失的线性段，水平组仍处于二次段。因此这两组的比较同时包含末周水平的直接传递与损失尺度的变化。相关敏感性分析见补充材料 S3。
+训练时最小化的损失与按人数评价的目标也有差别。在非负截断未生效时，人数绝对误差等于 $(1+Y_{t+1})|\exp(\epsilon)-1|$。当 $|\epsilon|$ 较小时，该误差近似为 $(1+Y_{t+1})|\epsilon|$。高住院规模下，即便对数误差不大，也可能显著影响人数 MAE。因此选取训练轮次和评价预测时均回到人数尺度。
+
+% ===== 正文第四章 =====
+\Chapter{数据与实验设计}
+\subsection{数据来源及时间划分}
+本文采用美国疾病控制与预防中心（CDC）FluSight 预测项目公布的目标数据\cite{cdc}，选择实验室确诊流感的每周新增住院人数。数据按报告周结束日、州编号、州名与人数整理。地区包括加利福尼亚、得克萨斯、佛罗里达、纽约、宾夕法尼亚、伊利诺伊、俄亥俄、佐治亚、北卡罗来纳和密歇根十州。选择这些州是为了获得同一时期内连续、等长的观测，不对其他州进行总体抽样推断。
+
+按州和日期升序构造连续九周窗口。每个窗口前八周为输入，第九周为唯一标签，窗口每次移动一周。设 $s$ 为州，$T=t+1$ 为目标周，则样本由 $(s,T)$ 唯一标记。最早的八周历史始于 2022 年 2 月 5 日。按目标周同步切分各州，时间范围见表~\ref{tab:split}。保留真实的零计数，检查每个窗口的相邻日期差均为七天，禁止跨州造窗或用未来数据回填。
+\begin{center}
+\captionof{table}{按目标周划分样本}\label{tab:split}
+\Tsize
+\begin{tabular}{llrrl}
+\toprule
+集合 & 目标周结束日期 & 每州 & 合计 & 用途\\
+\midrule
+训练 & 2022-04-02 至 2024-06-29 &118&1,180& 拟合参数\\
+验证 & 2024-07-06 至 2025-06-28 &52&520& 选轮次与分析\\
+独立测试 & 2025-07-05 至 2026-06-27 &52&520& 预留\\
+\bottomrule
+\end{tabular}
+\tabnote{注：独立测试行仅列预先确定的日期和计划窗口数，未读取该期观测或计算指标。}
+\end{center}
+验证期按周滚动预测。在预测后一周时，可以使用已经发生的前一周实测值，不使用未来标签，也不更新模型参数。这种设置评价的是每周获得新观测时的一步预测能力。若在流感季开始时固定一次预测，再连续推演整个季度，则属于不同的多步任务。
+
+官方计数可能在后续发布中修订，且期间医院呼吸道数据的报告要求发生过变化\cite{nhsn}。本文使用固定快照，未逐周重建当时可得的数据版本。因而结果属于回顾性一步预测。变化的报告覆盖率也可能影响局部增速，不能将所有序列变化直接解释为传播机制的改变。
+
+\bpage
+\subsection{基准模型与交叉对照}
+设 M0 为末周延续预测，E 为式~\eqref{eq:e} 的指数外推。第三个基准 Ridge-8 以八周未标准化的对数水平 $X_i$ 为输入，以相应的下一周对数增量 $d_i$ 为目标。通过下式估计截距和斜率：
+\begin{equation}\label{eq:ridge}
+\min_{b,w}\sum_{i\in\mathcal I_{\rm tr}}(d_i-b-X_i^\top w)^2+\|w\|_2^2 .
+\end{equation}
+惩罚系数取 1，残差项使用平方和，截距不受惩罚。拟合后按式~\eqref{eq:restore} 还原。Ridge-8 既利用近期水平又允许学习多周变化，是检验神经网络额外收益的线性参照。
+
+
+正文共设 15 组实验。除上述三个基准外，表~\ref{tab:models} 中的网络按两条预测路径、三种输入表示和两种监督目标交叉组合。各组均使用八周历史，后缀 D 表示预测对数增量。
+\begin{center}
+\captionof{table}{十二组神经网络的交叉设计}\label{tab:models}
+\Tsize\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lllll}
+\toprule
+预测路径 & 目标 & 无分支 & 增长特征 $F_t$ & 二次趋势 $Q_t$\\
+\midrule
+普通 GRU & 对数水平 & M1 & M2 & M2-Q\\
+普通 GRU & 对数增量 & M1-D & M2-D & M2-Q-D\\
+\midrule
+冻结 Qwen & 对数水平 & M3 & M4 & M4-Q\\
+冻结 Qwen & 对数增量 & M3-D & M4-D & M4-Q-D\\
+\bottomrule
+\end{tabular}
+\end{center}
+同一行内，比较 $F_t$ 与无分支组，原定主比较为 M4 减 M3，增量目标下对应 M4-D 减 M3-D。再比较 $F_t$ 与 $Q_t$，检验两种局部表示的差异。同一路径下沿列比较增量与水平组，两条路径合计六对。
+对末四周的 $u_{t+\tau}$ 取 $\tau=-3,-2,-1,0$，用最小二乘法拟合 $a+b\tau+c_2\tau^2/2$，取 $Q_t=(a,b,c_2)^\top$。由正规方程可得 $c_2=(u_t-u_{t-1}-u_{t-2}+u_{t-3})/2=\Delta\hat r_t$，推导见补充材料 S2。两种表示共享曲率信息，不能单独识别该分量的作用。
+
+无分支模型仍可从历史中学习增速。引入 $F_t$ 同时增加参数，故分支差反映整体改动。接入 Qwen 还改变了投影和读出结构，跨路径差值不能单独归因于语言预训练。
+
+\bpage
+\subsection{训练、评价与配对统计量}
+模型使用 AdamW 优化器\cite{adamw}，学习率为 $3\times10^{-4}$，权重衰减为 $0.01$，批量大小为 16，梯度范数上限为 1。最多训练 30 轮，每轮在验证集还原人数并评分。若连续 5 轮验证平均绝对误差未降低，结束训练并保留验证误差最小的权重。标准化统计量仅由训练集估计。
+
+十二组神经网络采用种子 42、43 和 44。对每个种子分别计算指标后取平均，并报告三次 MAE 的样本标准差。普通 GRU 的扩展实验使用 42 至 51 共十个种子，包含主表的三次训练。水平目标组使用 CPU，三个冻结增量组使用 RTX 4060 Laptop GPU，跨批次比较同时受到计算设备与数值精度的影响。
+
+令 $e_i=\widehat Y_i-Y_i$。设评价集合包含 $n$ 个州周，主指标为平均绝对误差，次指标为均方根误差，均以人数计，不将预测值取整。
+\begin{equation}
+\mA=\frac1n\sum_{i=1}^n|e_i|,\qquad
+\mathrm{RMSE}=\sqrt{\frac1n\sum_{i=1}^n e_i^2}.
+\end{equation}
+
+有符号偏差为 $\mathrm{Bias}=n^{-1}\sum_i e_i$，负值表示平均低估。对模型 $A,B$，在相同州周集合 $\mathcal V$ 和同一组种子 $j\in\mathcal J$ 上计算
+\begin{equation}
+D_j(A,B)=\frac{1}{|\mathcal V|}\sum_{(s,T)\in\mathcal V}
+\bigl(|e^A_{s,T,j}|-|e^B_{s,T,j}|\bigr),\qquad
+\overline D=\frac1{|\mathcal J|}\sum_{j\in\mathcal J}D_j.
+\end{equation}
+负值表示前者误差较低。逐条结果在计算差值后再舍入，可能与表中两列直接相减相差 0.01 人。沿用原设计，将 M4 减 M3 作为主对照，M4-D 减 M3-D 作为增量目标下的补充对照。两种目标下分支差的变化记作
+\begin{equation}\label{eq:J}
+J=(\mA_{D,F}-\mA_{D,0})-(\mA_{\mathrm{lev},F}-\mA_{\mathrm{lev},0}).
+\end{equation}
+其中 $0$ 指无辅助分支。$J$ 为正表示改用增量目标后，加入增长特征造成的误差变化向较不利的方向移动。
+
+
+按可见历史将窗口分为 A 组（$\hat r_t>0,\Delta\hat r_t\geq0$）、B 组（$\hat r_t>0,\Delta\hat r_t<0$）和 C 组（$\hat r_t\leq0$）。另按本州训练期末周输入最大值分组，属于事后诊断。窗口重叠且各州可能同步波动，故按目标周整体考察结果的敏感性。
+
+\Chapter{验证结果与分析}
+\subsection{总体误差与基准模型}
+
+同一验证季中，延续末周人数、指数外推和岭回归的平均绝对误差分别为 139.00、137.54 和 109.69 人。指数外推相对末周延续仅减少 1.46 人，均方根误差却从 270.22 升至 366.37 人。在少数偏差较大的周，两种规则的差异尤其明显。
+
+表~\ref{tab:main} 将同一结构的两种目标并列。六个水平模型的 MAE 均高于 Ridge-8，六个增量模型均低于该基准。十五组中 M2-Q-D 的验证 MAE 最低，为 95.75 人。
+\begin{center}
+\captionof{table}{十二组网络在 520 个验证州周上的误差（人）}\label{tab:main}
+\Tsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{llrr@{\hspace{10pt}}lrr}
+\toprule
+&&\multicolumn{2}{c}{对数水平}&&\multicolumn{2}{c}{对数增量}\\
+\cmidrule(lr){3-4}\cmidrule(lr){6-7}
+路径 & 编号 & MAE $\pm$ SD & RMSE & 编号 & MAE $\pm$ SD & RMSE\\
+\midrule
+GRU & M1 & $140.21\pm1.08$ &354.00 &M1-D&$101.63\pm0.58$&228.49\\
+GRU & M2 & $118.84\pm3.93$ &281.87 &M2-D&$97.58\pm4.08$&217.01\\
+GRU & M2-Q & $133.70\pm3.71$ &318.08 &M2-Q-D&$95.75\pm0.89$&213.34\\
+\midrule
+Qwen & M3 & $123.93\pm27.23$ &280.95&M3-D&$98.39\pm2.12$&222.69\\
+Qwen & M4 & $125.31\pm10.58$ &288.44&M4-D&$100.51\pm3.59$&229.12\\
+Qwen & M4-Q & $137.62\pm37.48$ &322.12&M4-Q-D&$103.98\pm5.61$&231.95\\
+\bottomrule
+\end{tabular}
+\tabnote{注 \quad 各指标先按种子计算再取平均，SD 为三次 MAE 的样本标准差。Qwen 表示 GRU 接冻结底座。}
+\end{center}
+
+按原设计，首先比较 M4 与 M3。加入增长分支后，平均绝对误差由 123.93 人增至 125.31 人。三个种子的配对差分别为 $+24.72$、$-16.17$、$-4.42$ 人。种子 42 的误差增加超过了后两次的改善之和。因此，主比较没有显示稳定的总体收益，均值也不足以证明分支必然有害。
+
+普通 GRU 的无分支、增长特征和二次趋势组改用增量目标后，MAE 分别降低 38.58、21.25 和 37.95 人。冻结 Qwen 的三组降幅依次为 25.54、24.80 和 33.64 人，这三对涉及跨设备比较。
+
+对普通 GRU 分州计算，M1-D 相对 M1 在十州的全年 MAE 均降低。按目标周比较十州平均误差时，M1-D 仅在 52 周中的 26 周占优。全年差距可能来自部分周较大的误差降幅。
+
+\bpage
+\subsection{增长分支的收益如何随预测目标变化}
+单独比较 M2 与 M1，只能看到水平预测下增长分支的收益。若这部分收益与输出端保留 $u_t$ 有关，改为增量预测后，同一分支的作用可能减弱。表~\ref{tab:interaction} 在两种预测路径内分别计算式~\eqref{eq:J}。
+
+\begin{center}
+\captionof{table}{加入增长分支后的 MAE 差及两种目标的交互差（人）}\label{tab:interaction}
+\Tsize\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{lrrr}
+\toprule
+预测路径 & 水平目标下的差 & 增量目标下的差 & 交互差 $J$\\
+\midrule
+普通 GRU & $-21.38$ & $-4.05$ & $+17.33$\\
+GRU 接冻结 Qwen & $+1.38$ & $+2.12$ & $+0.74$\\
+\bottomrule
+\end{tabular}
+\tabnote{注 \quad 分支差为增长特征组减无分支组。所有差值先按州周和种子配对，再对未舍入结果求平均。}
+\end{center}
+
+普通 GRU 中，三个种子的 $J$ 分别为 20.61、13.96 和 17.41 人。增长分支在两种目标下均降低了平均误差，但用于增量预测时降幅较小。第 2.4 节说明，在外推未截断的窗口，网络可以从 $F_t$ 中直接恢复 $u_t$。增量模型已在输出端加回同一个量，两种设计可能部分重合。
+
+冻结 Qwen 的两项分支差均为正。M4-D 减 M3-D 在三个种子下分别为 $+5.14$、$+0.24$、$+0.97$ 人。接入 Qwen 后，无分支时水平和增量的 MAE 分别减少 16.28 和 3.24 人，加入增长分支时却分别增加 6.47 和 2.93 人，系统间的排序取决于输入。
+
+固定目标与网络，比较 $F_t$ 和 $Q_t$。在水平预测下，普通 GRU 与冻结 Qwen 使用 $F_t$ 后分别比使用 $Q_t$ 少错 14.87 和 12.31 人。在增量预测下，普通 GRU 多错 1.83 人，冻结 Qwen 少错 3.47 人。扩展至十个种子后，M2-D 比 M2-Q-D 平均多错 0.64 人，仅四次占优。增长表示未显示跨设置的一致优势。
+
+\bpage
+\subsection{高住院水平窗口对总体差异的贡献}\label{sec:high}
+为解释全期误差与逐周结果的差异，本文在观察验证结果后作如下分组。令 $L_s$ 为州 $s$ 所有训练窗口末周输入人数的最大值。若预测时 $Y_{s,t}>L_s$，则将该州周划入 $H$ 组，其余划入 $H^c$ 组。分组只用截至预测时的观测。$H$ 组共 80 个州周，占验证样本的 15.4\%，分布在 13 个目标周。
+
+\begin{center}
+\captionof{table}{按本州训练期输入水平分组的 GRU 配对差（人）}\label{tab:scale}
+\Tsize\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{lrrr}
+\toprule
+比较 & 全期（520）& $H$（80） & $H^c$（440）\\
+\midrule
+M1-D 减 M1 & $-51.05$ & $-305.58$ & $-4.77$\\
+M2-D 减 M2 & $-28.40$ & $-137.10$ & $-8.64$\\
+\midrule
+M2 减 M1 & $-27.38$ & $-192.15$ & $+2.58$\\
+M2-D 减 M1-D & $-4.73$ & $-23.66$ & $-1.29$\\
+交互差 $J$ & $+22.65$ & $+168.48$ & $-3.87$\\
+\bottomrule
+\end{tabular}
+\tabnote{注 \quad 本表采用种子 42 至 51 的十次重复，包含前三个种子。差值由逐条误差直接计算后舍入。各列的 $J$ 等于增量分支差减去水平分支差。}
+\end{center}
+对任一配对差，$\overline D=(80\overline D_H+440\overline D_{H^c})/520$。由表~\ref{tab:scale} 第一行，$H$ 组对 M1-D 相对 M1 的总绝对误差净降幅贡献约为
+\[
+  \frac{80\times305.58}{80\times305.58+440\times4.77}\approx92.1\%.
+\]
+该组的平均有符号偏差也由 $-581.45$ 人变为 $-68.61$ 人，低估有所减轻。两种目标在其余窗口的误差仍有差异，但平均只相差 4.77 人。
+
+增长分支也呈现集中现象。水平目标下，加入分支在 $H$ 组平均少错 192.15 人，在其余窗口平均多错 2.58 人。全期 $J$ 为正，$H^c$ 组却为负。因而，平均收益缩小这一观察主要来自高住院水平窗口，不能推广到每个输入区间。
+
+十州共用一个模型，只有 21 个州周的末周输入超过十州训练窗口的共同最大值。人数 MAE 还会放大高水平时的误差。上述现象与命题~\ref{prop:bound} 的结构差异相容，尚不能证明水平模型在这些窗口达到了理论上界。
+
+为考察上述现象对评价尺度的敏感性，进一步采用平均绝对对数误差进行复核。在保持模型预测结果和样本划分不变的情况下，超阈值组对 M1-D 相对 M1 总误差净降幅的贡献由人数尺度下的 92.1\% 下降至对数尺度下的 64.1\%。这表明，人数尺度确实放大了高住院水平窗口的误差贡献，但在对数变换后，预测改善仍具有一定的集中性。
+
+\bpage
+\subsection{局部增长阶段如何影响总体误差}
+在验证集的 520 个州周中，A、B、C 组分别有 137、89、294 个，覆盖 33、28、43 个不同目标周。同一周可能有的州仍在增长，另一些州已开始回落，因此三组周数之和可以大于 52。表~\ref{tab:stage} 在各组内部计算加入 F 前后的误差之差。
+\begin{center}
+\captionof{table}{加入局部增长特征后的分阶段 MAE 差（人）}\label{tab:stage}
+\Tsize
+\begin{tabular}{lrrrr}
+\toprule
+对照 & A 组 & B 组 & C 组 & 总体\\
+\midrule
+M2 减 M1 & $-42.43$ & $-40.63$ & $-5.74$ & $-21.38$\\
+M2-D 减 M1-D & $-18.32$ & $+10.88$ & $-1.92$ & $-4.05$\\
+M4 减 M3 & $-30.33$ & $+37.50$ & $+5.22$ & $+1.38$\\
+
+M4-D 减 M3-D & $-8.35$ & $+14.68$ & $+3.19$ & $+2.12$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+四组比较在 A 组方向一致，而在 B 组只有普通 GRU 水平模型保留改善。对冻结增量组，记各阶段的误差之差为 $D_g$，样本量为 $n_g$。由于各组互斥且覆盖所有窗口，逐样本加总可得
+\begin{equation}
+\begin{aligned}
+\overline D&=\sum_{g\in\{\mathrm A,\mathrm B,\mathrm C\}}\frac{n_g}{520}D_g\\
+&\approx \frac{137(-8.3541)+89(14.6813)+294(3.1910)}{520}\\
+&\approx -2.2010+2.5128+1.8041\approx 2.12\quad\text{（人）}.
+\end{aligned}
+\end{equation}
+仅 B 组的额外误差已超过 A 组节省的部分。C 组单个样本的变化最小，但由于占比超过一半，对总体仍有较大影响。此处先用未舍入的逐条结果计算各组贡献。
+
+以增长放缓的 89 个州周为例，指数外推有 58 次高估。将正误差与负误差的绝对值分别按全部 89 个州周平均，得到 330.15 和 34.65 人，两者之和为 364.80 人。指数外推在这一组的误差主要来自高估。
+
+冻结 Qwen 增量组从 M3-D 改为 M4-D 后，B 组平均高估量由 112.29 降至 97.44 人，平均低估量由 63.78 升至 93.32 人。二者之差随之缩小，但总和增大，故偏差更接近零的模型仍可能有更高的 MAE。详见补充材料 S5。
+\bpage
+\subsection{增长放缓时的误差方向与加州实例}
+以加利福尼亚州截至 2025 年 1 月 11 日的一周为例。此前八周的住院人数依次为 323、526、708、1,127、1,521、2,564、3,866、4,025。末周仍在增长，但新增幅度已从 1,302 人降为 159 人。由式~\eqref{eq:rt} 和式~\eqref{eq:dr} 得 $\hat r_t=0.2254$，$\Delta\hat r_t=-0.2408$。该窗口仅依靠当时可见的信息即可归入 B 组。
+\begin{center}
+\begin{tikzpicture}[x=.58cm,y=.72cm,font=\plotfont]
+\foreach \i in {0,2,4,6}{
+  \draw[rulecolor] (0,\i)--(21,\i);
+  \node[left] at (0,\i){\i};}
+\node[anchor=west] at (-1,7.2){千人};
+\foreach \pos/\txt in {0/11-02,4/11-30,8/12-28,10/01-11,14/02-08,18/03-08,21/03-29}{
+  \draw[ink] (\pos,0)--(\pos,-.12);
+  \node[below,inner sep=2pt] at (\pos,-.14){\txt};}
+\draw[gray,densely dotted,thick] (10,0)--(10,6.35);
+\draw[ink,line width=1.15pt] (3,7.2)--(4.3,7.2) node[right]{实测};
+\draw[rust,dashed,line width=.9pt] (8,7.2)--(9.3,7.2) node[right]{指数外推 E};
+\draw[marine,line width=.95pt] (15,7.2)--(16.3,7.2) node[right]{M1-D};
+\draw[rust,dashed,line width=.9pt] plot coordinates {(0,0.2902) (1,0.1368) (2,0.2012) (3,0.5476) (4,0.9058) (5,1.0478) (6,1.6493) (7,2.2290) (8,3.8669) (9,6.1629) (10,5.0429) (11,3.0019) (12,3.5016) (13,4.5786) (14,5.1497) (15,3.4846) (16,2.1847) (17,1.5330) (18,1.0607) (19,0.7715) (20,0.8222) (21,0.5798)};
+\draw[marine,line width=.95pt] plot coordinates {(0,0.1907) (1,0.1542) (2,0.2437) (3,0.4443) (4,0.6977) (5,0.8706) (6,1.3000) (7,1.6582) (8,2.7174) (9,3.9630) (10,3.9055) (11,2.9662) (12,3.2462) (13,3.5844) (14,4.0199) (15,3.1230) (16,2.3049) (17,1.6414) (18,1.1426) (19,0.8164) (20,0.7720) (21,0.5464)};
+\draw[ink,line width=1.15pt] plot coordinates {(0,0.1120) (1,0.1770) (2,0.3230) (3,0.5260) (4,0.7080) (5,1.1270) (6,1.5210) (7,2.5640) (8,3.8660) (9,4.0250) (10,3.2660) (11,3.6680) (12,4.0910) (13,4.5990) (14,3.6760) (15,2.8000) (16,2.0520) (17,1.4660) (18,1.0690) (19,0.9970) (20,0.7110) (21,0.5960)};
+\fill[ink] (10,3.266) circle(2pt);
+\fill[rust] (10,5.043) circle(2pt);
+\end{tikzpicture}
+\captionof{figure}{加州 2024 年 11 月至 2025 年 3 月的一步预测与实测人数}\label{fig:case}
+\tabnote{注：横轴为目标周结束月日，竖虚线标出 1 月 11 日。M1-D 取种子 42。每个预测点使用此前八周的实测值，各点相连只为展示时间顺序。}
+\end{center}
+
+当周实际降至 3,266 人，指数外推为 5,042.91 人，超出 1,776.91 人。同一种子下 M1-D 和 M2-D 分别预测 3,905.48 和 3,961.97 人，均未充分预见回落。
+
+当 $\hat r_t>0$ 时，指数外推的非负截断不生效。由 $1+Y_{t+1}=(1+Y_t)e^{d_{t+1}}$ 可得
+\begin{equation}\label{eq:overshoot}
+m_{t+1}-Y_{t+1}=(1+Y_t)(e^{\hat r_t}-e^{d_{t+1}}).
+\end{equation}
+该例的实际对数增量为 $\log(3267/4026)\approx-0.209$，小于历史平均增速，故指数外推高估。未来增量只用于事后判断误差方向。图~\ref{fig:case} 中实际人数随后再次上升，说明单周回落也无法判定全季趋势。命题~\ref{prop:upper} 针对理想均值，该实例既没有验证其全部假设，也不能用于推断所有 B 组样本的走向。
+
+\bpage
+\subsection{少数连续周能否改变比较结论}
+为判断误差是否集中在相邻几周，固定已有预测，每次暂去连续四个目标周的全部十州记录，在剩余 48 周重算配对差。起点逐周移动，共得到 49 个差值。图~\ref{fig:drop} 中的线段连接最小值和最大值，实心点为完整验证季的差值。
+\begin{center}
+\begin{tikzpicture}[x=.117cm,y=1.03cm,font=\plotfont]
+\foreach \x in {-60,-40,-20,0,20,30}{
+\draw[rulecolor] (\x,-.45)--(\x,4.43);
+\node[below] at (\x,-.51){$\x$};}
+\draw[ink,dashed] (0,-.45)--(0,4.43);
+\foreach \y/\lo/\hi/\avg/\txt/\col in {
+4/-55.90/-18.65/-51.05/{M1-D 减 M1}/marine,
+3/-31.02/-11.30/-28.40/{M2-D 减 M2}/marine,
+2/-9.77/2.06/-4.73/{M2-D 减 M1-D}/rust,
+1/-10.29/10.66/1.38/{M4 减 M3}/rust,
+0/5.07/26.57/22.65/{GRU 交互差 $J$}/ink}{
+\draw[\col,line width=1.05pt] (\lo,\y)--(\hi,\y);
+\draw[\col] (\lo,\y-.11)--(\lo,\y+.11) (\hi,\y-.11)--(\hi,\y+.11);
+\fill[\col] (\avg,\y) circle(2.45pt);
+\node[anchor=east,inner sep=2pt] at (-64,\y) {\txt};}
+\node at (-15,-1.38){MAE 差（人）};
+\end{tikzpicture}
+\captionof{figure}{暂去连续四周后的配对差范围与全期均值}\label{fig:drop}
+\tabnote{注 \quad M4 减 M3 使用三个种子，其余使用普通 GRU 的十个种子。该范围仅描述时间敏感性，不能用作置信区间。}
+\end{center}
+M1-D 相对 M1 的配对差处于 $[-55.90,-18.65]$ 人，M2-D 相对 M2 处于 $[-31.02,-11.30]$ 人。两组均未变号。普通 GRU 的交互差也始终为正。这说明全期结果虽然主要由高住院水平样本贡献，暂去任一连续四周仍能观察到增量预测的总体改善。
+
+相比之下，M2-D 相对 M1-D 的全期差为 $-4.73$ 人，暂去 2025 年 2 月的四个目标周后变为 $+2.06$ 人。原定主比较 M4 减 M3 的范围同样跨过零。相对于更换预测目标，增加增长分支的收益对具体时间段更加敏感。
+
+所有窗口都保留在全期评价中。此处未重新训练或重新选择最佳轮次，故不能消除验证集参与早停所造成的选择偏差。
+
+\Chapter{结论与展望}
+\subsection{主要结论}
+本文从早期指数增长近似出发，讨论局部增长信息对下一周流感住院人数预测的作用。由感染存量到住院计数需要经过新感染发生率和周积分。在常参数、住院比例固定且忽略入院延迟的条件下，若相关区间内有效再生数不低于 $1/2$，发生率的对数曲率非正，进而可得周住院均值的一步外推上界。这个推导明确了指数近似的适用条件，也说明为何在增长放缓时应单独考察外推误差。
+
+
+两条路径、三种输入构成六对网络。改为预测对数增量后，验证 MAE 均降低。普通 GRU 的十种子结果显示，无分支时约 92.1\% 的净改善来自 80 个超过本州训练输入阈值的州周。加回已知末周水平使预测范围随当前水平平移，这一结构差异为理解高水平窗口的低估提供了一种可能解释。
+
+显式增长特征的作用随目标和结构变化。普通 GRU 的三个共同种子中，加入该分支的平均收益由 21.38 人降至 4.05 人。十种子分析进一步表明，这一收益缩小的现象集中在高住院水平窗口。冻结 Qwen 的原定主比较未显示稳定收益。与等跨度的二次趋势比较，增长特征的收益也随网络和目标变化。增长放缓时，指数外推的主要误差来自高估，但神经网络的高低估可能同时增加。
+
+\subsection{局限与后续研究}
+研究使用十州固定数据快照和单个验证季。相邻窗口重叠，且验证集同时用于选轮次与分析。冻结 Qwen 的两类目标在不同设备上训练，数值实现的影响尚未排除。独立测试期尚未启用，补充材料 S7 保留评分方案与空表。正式评估应沿用原定主比较，并另行检查本次探索得到的高水平分组结论。
+
+固定提示不随地区或周次变化，增长特征也可从原始历史算出。后续可将发布时点明确的外部信息加入相同的历史窗口，考察它能否区分增长放缓后继续上升和即将回落的情形。比较时应固定预测路径，同时控制文本发布时间及数据修订，避免把未来信息带入预测。
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{参考文献}
+\begingroup
+\zihao{5}\linespread{1.36}\selectfont
+\urlstyle{same}
+\begin{thebibliography}{99}
+\raggedright\setlength{\itemsep}{6pt}
+\setlength{\parsep}{0pt}
+\bibitem{km1927} Kermack W O, McKendrick A G. A contribution to the mathematical theory of epidemics[J]. Proceedings of the Royal Society of London A, 1927, 115(772): 700--721.
+\bibitem{wl2007} Wallinga J, Lipsitch M. How generation intervals shape the relationship between growth rates and reproductive numbers[J]. Proceedings of the Royal Society B, 2007, 274(1609): 599--604.
+\bibitem{obadia} Obadia T, Haneef R, Boëlle P Y. The R0 package: a toolbox to estimate reproduction numbers for epidemic outbreaks[J]. BMC Medical Informatics and Decision Making, 2012, 12: 147.
+\bibitem{mellor} Mellor J, Christie R, Overton C E, et al. Forecasting influenza hospital admissions within English sub-regions using hierarchical generalised additive models[J]. Communications Medicine, 2023, 3: 190.
+\bibitem{mathis} Mathis S M, Webber A E, León T M, et al. Evaluation of FluSight influenza forecasting in the 2021--22 and 2022--23 seasons with a new target laboratory-confirmed influenza hospitalizations[J]. Nature Communications, 2024, 15: 6289.
+\bibitem{ray} Ray E L, Wang Y, Wolfinger R D, et al. Flusion: integrating multiple data sources for accurate influenza predictions[J]. Epidemics, 2025, 50: 100810.
+\bibitem{du} Du H, Zhao Y, Zhao J, et al. Advancing real-time infectious disease forecasting using large language models[J]. Nature Computational Science, 2025, 5: 467--480.
+\bibitem{chen} Chen S, Guo X, Liu Z, et al. Multi-regional infectious disease transmission forecasting based on graph-structure-enhanced large language model[J]. Mathematics, 2026, 14(14): 2642.
+\bibitem{li} Li C, Gao W, Zhang Q, et al. Fine-tuned large language models enhance influenza forecasting[J]. Cell Reports Methods, 2026, 6(9): 101535.
+\newpage
+\bibitem{tan} Tan M, Merrill M A, Gupta V, et al. Are language models actually useful for time series forecasting?[C]//Advances in Neural Information Processing Systems. 2024, 37. DOI: 10.52202/079017-1922.
+\bibitem{cho} Cho K, van Merriënboer B, Gulcehre C, et al. Learning phrase representations using RNN encoder-decoder for statistical machine translation[C]//Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing. Doha: Association for Computational Linguistics, 2014: 1724--1734.
+\bibitem{qwen} Yang A, Li A, Yang B, et al. Qwen3 technical report[R/OL]. 2025[2026-12-25]. \url{https://arxiv.org/abs/2505.09388}.
+\bibitem{huber} Huber P J. Robust estimation of a location parameter[J]. The Annals of Mathematical Statistics, 1964, 35(1): 73--101.
+\bibitem{cdc} Centers for Disease Control and Prevention. FluSight forecast hub: target data[DB/OL]. [2026-12-25]. \url{https://github.com/cdcepi/FluSight-forecast-hub/blob/main/target-data/README.md}.
+\bibitem{nhsn} Centers for Disease Control and Prevention. Hospital respiratory data reporting[EB/OL]. [2026-12-25]. \url{https://www.cdc.gov/nhsn/psc/hospital-respiratory-reporting.html}.
+
+\bibitem{adamw} Loshchilov I, Hutter F. Decoupled weight decay regularization[C]//International Conference on Learning Representations. 2019.
+\end{thebibliography}
+\endgroup
+
+\BackTitle{致谢}{致\quad 谢}
+感谢本科阶段各位老师在数学基础课程和专业课程中的教导。从微分方程中一个熟悉的指数解出发，到尝试解释实际住院曲线的变化，我逐渐体会到，写出方程只是研究的起点。要把一个数学结论用于观测数据，还需要说清楚变量的含义、时间的单位和每一步近似所依赖的条件。
+
+感谢指导教师在毕业论文学习与研究中给予的指导。整理实验结果时，最值得反复思考的是那些与最初设想不同的结果。同一个增长指标，在一种预测结构中能够降低误差，换一种结构后却未必如此。重新检查数据、推导和对照关系的过程，使我对如何提出一个能够被检验的问题有了更具体的认识。
+
+感谢公开整理流感监测数据的研究人员及维护相关开源工具的开发者。他们的工作使本文能够在相同的观测记录上比较不同预测方法。最后，感谢家人和同学在本科期间的陪伴与支持。
+
+
+\end{document}

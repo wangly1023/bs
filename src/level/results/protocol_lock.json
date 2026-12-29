@@ -1,0 +1,73 @@
+{
+  "available_last_target": "2025-06-28",
+  "train_end": "2024-06-29",
+  "groups": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "primary": "mean of abs(M4 - observed) minus abs(M3 - observed) on identical state weeks, per seed",
+  "secondary": "M4 vs M2, M2 vs M1",
+  "selection": "lowest unrounded person-scale validation MAE, first occurrence",
+  "low_thresholds": {
+    "06": 43.0,
+    "12": 131.25,
+    "13": 31.5,
+    "17": 13.0,
+    "26": 12.0,
+    "36": 30.75,
+    "37": 13.0,
+    "39": 13.25,
+    "42": 46.25,
+    "48": 98.5
+  },
+  "phase": [
+    "r>0 and delta>=0",
+    "r>0 and delta<0",
+    "r<=0"
+  ],
+  "growth_window": 2,
+  "artifacts": {
+    "gru/finished.json": "bb7d4409dafb4aecdc8bb860544b5af6d17a9a60071e698a0c2a53455f0e6a0e",
+    "gru/history.json": "f0b9d84582b0850756a55ffcb9180f4d05980039a886402ef1a784dfb1a6845d",
+    "gru/M1_42.pt": "3bce1f2de547d461a2bdce53420282539e456b7457320c35ad267576d63cb6fe",
+    "gru/M1_43.pt": "c711e11153f4e866e4e8626e4b69cc4bf414e952962e222ed6ec50f75d5f2387",
+    "gru/M1_44.pt": "d59fc3317efe4b04e4de384f4396ce9f28a70e1d426dc415f05396ef29e1ea2b",
+    "gru/M2_42.pt": "c7df0f496a5717512772fd9d507dd170920e6364fff601ecab969a116683d28d",
+    "gru/M2_43.pt": "c9824349d36851d279c963fdd5c25134d0237d93025f105103b68b5758862042",
+    "gru/M2_44.pt": "bb00ec38aa0a5bdfc7cf5ad2208761579548ad9e2a37c5db19381fa6f41d3531",
+    "gru/overfit16.json": "a520d71273ebb187d02a0be5b7edfb6edf5b9e38bed7d6f7b1f2fa80c0abfa3f",
+    "gru/protocol.json": "b0d0e14d07d983aed38c994322227cf5040d5f9b77b11ec48676e4d4b675c61c",
+    "gru/scalers.npz": "c7b95e9ca5f9d30db6fb63343dc0279fb813cb1099ea4c8051525e9209904deb",
+    "qwen/config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+    "qwen/finished.json": "c88f797504091632400538476dc2b9fcecfe451e5d07584b875e3b672a384f23",
+    "qwen/history.json": "a86c4fc582a918718ca4f71142065da78edce32e71aa182fd617c6a864aa0962",
+    "qwen/M3_42.pt": "aa2528b4b5498a64fd823765bd3d56049c401543e387101cc293c771c1e27660",
+    "qwen/M3_43.pt": "e03ffbfb4781e9a2decaccfa9d9323d770545111f0042770406062d914cfaf36",
+    "qwen/M3_44.pt": "d7f346bbcd97e1314aa7a71dd7a5ae93dfcf9cd81e90296b3647b4fcde80d272",
+    "qwen/M4_42.pt": "7313e5e12d80a5ef8e2fb4b5199f3e07906d589786c90e5d3674546f0a689bb3",
+    "qwen/M4_43.pt": "6680794d74d7c9daadcd97c543a746d2c74e8050adbcb5896af528ea07e4ac94",
+    "qwen/M4_44.pt": "1234b198259b086d7ea7a674d675afeca513291ef68488299f602805671e4565",
+    "qwen/mask_check.json": "241a032c72355861a69d2e5187941930653264675f862398a0f6b130594bdbda",
+    "qwen/model.safetensors.index.json": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d",
+    "qwen/overfit16.json": "326d1af6889692dc9b6a94ef86d73c1a0536cb5b38413988f42c3754ef2d08ee",
+    "qwen/protocol.json": "49a482b97f41c4e05f0e6398fe264f5a29d1ae5ffdd27aaccfdd98301a14c07e",
+    "qwen/revision.json": "e6e31238a4be794cb3ffc1b2ee0179aa5cc94f0b2a0157ae7d43c541a002affe",
+    "qwen/scalers.npz": "c7b95e9ca5f9d30db6fb63343dc0279fb813cb1099ea4c8051525e9209904deb",
+    "qwen/sha256.txt": "5231965c4e022bc21f861880ce10013f45f1bd425280fea0644968797b391c86",
+    "qwen/tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+  },
+  "scripts": {
+    "model.py": "9ad5a4eda02d4e6323eb2f6371b64bdba48c6032ba7f282ad4dd9115c025fd58",
+    "data.py": "f2156a98a50038869d139dabb75fed4f6f7c52b3f2e7674e322cbeb17e47a2f5",
+    "run.py": "eea1346661b6dc06e512037639fdb56ec1d4b03542c46779b29cde085fb446b8",
+    "evaluate.py": "a0663be5089e98ca19162e8d6e3c7d265e62330357fc03a1dcf4763d8ee18b2e",
+    "dev.npz": "e47a9092da8552d87e50769d1007d6393e758db88751065e53d3af476f68bd2f"
+  }
+}

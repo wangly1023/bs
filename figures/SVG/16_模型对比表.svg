@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 900" width="1320" height="1800" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif"><rect x="0" y="0" width="660" height="900" fill="white"/><text x="31.00" y="33.02" fill="#07568D" font-size="11.00" font-weight="700" textLength="185.41" lengthAdjust="spacingAndGlyphs">流感住院人数短期预测    /    模型对比</text>
+<text x="450.79" y="33.02" fill="#45647B" font-size="11.00" font-weight="400" textLength="178.21" lengthAdjust="spacingAndGlyphs">验证期    2024.07.06 — 2025.06.28</text>
+<polyline points="31,47 629,47" stroke="#CCDCE5" fill="none" stroke-linejoin="round" stroke-width="1" stroke-dasharray="none"/>
+<rect x="31" y="46" width="48" height="2" rx="0" fill="#07568D" stroke="none" stroke-width="1"/>
+<text x="31.00" y="90.39" fill="#103554" font-size="23.00" font-weight="700" textLength="288.22" lengthAdjust="spacingAndGlyphs">15 组实验的结构与验证误差</text>
+<text x="31.00" y="120.64" fill="#45647B" font-size="12.70" font-weight="400" textLength="500.41" lengthAdjust="spacingAndGlyphs">3 个预测基准与 12 组神经网络。每三行一组，图号与论文补充材料 S1 的模型顺序一致。</text>
+<rect x="30" y="147" width="600" height="33" rx="0" fill="#103554" stroke="none" stroke-width="1"/>
+<text x="40.00" y="167.16" fill="#FFFFFF" font-size="11.40" font-weight="700" textLength="11.40" lengthAdjust="spacingAndGlyphs">图</text>
+<text x="76.00" y="167.16" fill="#FFFFFF" font-size="11.40" font-weight="700" textLength="22.80" lengthAdjust="spacingAndGlyphs">模型</text>
+<text x="157.00" y="167.16" fill="#FFFFFF" font-size="11.40" font-weight="700" textLength="45.60" lengthAdjust="spacingAndGlyphs">预测结构</text>
+<text x="250.00" y="167.16" fill="#FFFFFF" font-size="11.40" font-weight="700" textLength="57.78" lengthAdjust="spacingAndGlyphs">输入 / 辅助</text>
+<text x="335.00" y="167.16" fill="#FFFFFF" font-size="11.40" font-weight="700" textLength="22.80" lengthAdjust="spacingAndGlyphs">目标</text>
+<text x="416.19" y="167.16" fill="#FFFFFF" font-size="11.40" font-weight="700" textLength="26.81" lengthAdjust="spacingAndGlyphs">MAE</text>
+<text x="478.12" y="167.16" fill="#FFFFFF" font-size="11.40" font-weight="700" textLength="15.88" lengthAdjust="spacingAndGlyphs">SD</text>
+<text x="521.94" y="167.16" fill="#FFFFFF" font-size="11.40" font-weight="700" textLength="33.06" lengthAdjust="spacingAndGlyphs">RMSE</text>
+<text x="586.80" y="167.16" fill="#FFFFFF" font-size="11.40" font-weight="700" textLength="34.20" lengthAdjust="spacingAndGlyphs">对照组</text>
+<rect x="30" y="180" width="3" height="30" rx="0" fill="#45647B" stroke="none" stroke-width="1"/>
+<text x="40.00" y="199.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="13.72" lengthAdjust="spacingAndGlyphs">01</text>
+<text x="76.00" y="199.27" fill="#07568D" font-size="11.70" font-weight="700" textLength="19.25" lengthAdjust="spacingAndGlyphs">M0</text>
+<text x="157.00" y="199.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="46.80" lengthAdjust="spacingAndGlyphs">延续规则</text>
+<text x="250.00" y="199.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="46.80" lengthAdjust="spacingAndGlyphs">末周人数</text>
+<text x="335.00" y="199.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="23.40" lengthAdjust="spacingAndGlyphs">延续</text>
+<text x="405.88" y="199.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="37.12" lengthAdjust="spacingAndGlyphs">139.00</text>
+<text x="481.36" y="199.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="12.64" lengthAdjust="spacingAndGlyphs">—</text>
+<text x="517.88" y="199.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="37.12" lengthAdjust="spacingAndGlyphs">270.22</text>
+<text x="614.57" y="199.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="6.43" lengthAdjust="spacingAndGlyphs">E</text>
+<rect x="30" y="210" width="3" height="30" rx="0" fill="#45647B" stroke="none" stroke-width="1"/>
+<text x="40.00" y="229.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="13.72" lengthAdjust="spacingAndGlyphs">02</text>
+<text x="76.00" y="229.27" fill="#07568D" font-size="11.70" font-weight="700" textLength="6.69" lengthAdjust="spacingAndGlyphs">E</text>
+<text x="157.00" y="229.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="46.80" lengthAdjust="spacingAndGlyphs">指数外推</text>
+<text x="250.00" y="229.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="46.80" lengthAdjust="spacingAndGlyphs">两周增速</text>
+<text x="335.00" y="229.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="23.40" lengthAdjust="spacingAndGlyphs">外推</text>
+<text x="405.88" y="229.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="37.12" lengthAdjust="spacingAndGlyphs">137.54</text>
+<text x="481.36" y="229.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="12.64" lengthAdjust="spacingAndGlyphs">—</text>
+<text x="517.88" y="229.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="37.12" lengthAdjust="spacingAndGlyphs">366.37</text>
+<text x="602.71" y="229.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="18.29" lengthAdjust="spacingAndGlyphs">M0</text>
+<rect x="30" y="240" width="3" height="30" rx="0" fill="#45647B" stroke="none" stroke-width="1"/>
+<text x="40.00" y="259.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="13.72" lengthAdjust="spacingAndGlyphs">03</text>
+<text x="76.00" y="259.27" fill="#07568D" font-size="11.70" font-weight="700" textLength="46.31" lengthAdjust="spacingAndGlyphs">Ridge-8</text>
+<text x="157.00" y="259.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="35.10" lengthAdjust="spacingAndGlyphs">岭回归</text>
+<text x="250.00" y="259.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="46.80" lengthAdjust="spacingAndGlyphs">八周对数</text>
+<text x="335.00" y="259.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="23.40" lengthAdjust="spacingAndGlyphs">增量</text>
+<text x="405.88" y="259.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="37.12" lengthAdjust="spacingAndGlyphs">109.69</text>
+<text x="481.36" y="259.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="12.64" lengthAdjust="spacingAndGlyphs">—</text>
+<text x="517.88" y="259.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="37.12" lengthAdjust="spacingAndGlyphs">252.06</text>
+<text x="588.73" y="259.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="32.27" lengthAdjust="spacingAndGlyphs">M1-D</text>
+<rect x="30" y="270" width="600" height="30" rx="0" fill="#F1F7FC" stroke="none" stroke-width="1"/>
+<polyline points="30,270 630,270" stroke="#A8C3D7" fill="none" stroke-linejoin="round" stroke-width="0.85" stroke-dasharray="none"/>
+<rect x="30" y="270" width="3" height="30" rx="0" fill="#07568D" stroke="none" stroke-width="1"/>
+<text x="40.00" y="289.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="13.72" lengthAdjust="spacingAndGlyphs">04</text>
+<text x="76.00" y="289.27" fill="#07568D" font-size="11.70" font-weight="700" textLength="19.25" lengthAdjust="spacingAndGlyphs">M1</text>
+<text x="157.00" y="289.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="25.07" lengthAdjust="spacingAndGlyphs">GRU</text>
+<text x="250.00" y="289.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="11.70" lengthAdjust="spacingAndGlyphs">无</text>
+<text x="335.00" y="289.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="23.40" lengthAdjust="spacingAndGlyphs">水平</text>
+<text x="405.88" y="289.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="37.12" lengthAdjust="spacingAndGlyphs">140.21</text>
+<text x="470.60" y="289.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="23.40" lengthAdjust="spacingAndGlyphs">1.08</text>
+<text x="517.88" y="289.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="37.12" lengthAdjust="spacingAndGlyphs">354.00</text>
+<text x="602.71" y="289.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="18.29" lengthAdjust="spacingAndGlyphs">M2</text>
+<rect x="30" y="300" width="600" height="30" rx="0" fill="#F1F7FC" stroke="none" stroke-width="1"/>
+<rect x="30" y="300" width="3" height="30" rx="0" fill="#07568D" stroke="none" stroke-width="1"/>
+<text x="40.00" y="319.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="13.72" lengthAdjust="spacingAndGlyphs">05</text>
+<text x="76.00" y="319.27" fill="#07568D" font-size="11.70" font-weight="700" textLength="19.25" lengthAdjust="spacingAndGlyphs">M2</text>
+<text x="157.00" y="319.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="25.07" lengthAdjust="spacingAndGlyphs">GRU</text>
+<text x="250.00" y="319.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="33.08" lengthAdjust="spacingAndGlyphs">增长 F</text>
+<text x="335.00" y="319.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="23.40" lengthAdjust="spacingAndGlyphs">水平</text>
+<text x="405.88" y="319.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="37.12" lengthAdjust="spacingAndGlyphs">118.84</text>
+<text x="470.60" y="319.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="23.40" lengthAdjust="spacingAndGlyphs">3.93</text>
+<text x="517.88" y="319.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="37.12" lengthAdjust="spacingAndGlyphs">281.87</text>
+<text x="602.71" y="319.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="18.29" lengthAdjust="spacingAndGlyphs">M1</text>
+<rect x="30" y="330" width="600" height="30" rx="0" fill="#F1F7FC" stroke="none" stroke-width="1"/>
+<rect x="30" y="330" width="3" height="30" rx="0" fill="#07568D" stroke="none" stroke-width="1"/>
+<text x="40.00" y="349.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="13.72" lengthAdjust="spacingAndGlyphs">06</text>
+<text x="76.00" y="349.27" fill="#07568D" font-size="11.70" font-weight="700" textLength="33.93" lengthAdjust="spacingAndGlyphs">M2-Q</text>
+<text x="157.00" y="349.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="25.07" lengthAdjust="spacingAndGlyphs">GRU</text>
+<text x="250.00" y="349.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="36.40" lengthAdjust="spacingAndGlyphs">二次 Q</text>
+<text x="335.00" y="349.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="23.40" lengthAdjust="spacingAndGlyphs">水平</text>
+<text x="405.88" y="349.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="37.12" lengthAdjust="spacingAndGlyphs">133.70</text>
+<text x="470.60" y="349.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="23.40" lengthAdjust="spacingAndGlyphs">3.71</text>
+<text x="517.88" y="349.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="37.12" lengthAdjust="spacingAndGlyphs">318.08</text>
+<text x="602.71" y="349.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="18.29" lengthAdjust="spacingAndGlyphs">M2</text>
+<polyline points="30,360 630,360" stroke="#A8C3D7" fill="none" stroke-linejoin="round" stroke-width="0.85" stroke-dasharray="none"/>
+<rect x="30" y="360" width="3" height="30" rx="0" fill="#086C67" stroke="none" stroke-width="1"/>
+<text x="40.00" y="379.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="13.72" lengthAdjust="spacingAndGlyphs">07</text>
+<text x="76.00" y="379.27" fill="#07568D" font-size="11.70" font-weight="700" textLength="33.61" lengthAdjust="spacingAndGlyphs">M1-D</text>
+<text x="157.00" y="379.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="25.07" lengthAdjust="spacingAndGlyphs">GRU</text>
+<text x="250.00" y="379.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="11.70" lengthAdjust="spacingAndGlyphs">无</text>
+<text x="335.00" y="379.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="35.77" lengthAdjust="spacingAndGlyphs">增量 D</text>
+<text x="405.88" y="379.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="37.12" lengthAdjust="spacingAndGlyphs">101.63</text>
+<text x="470.60" y="379.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="23.40" lengthAdjust="spacingAndGlyphs">0.58</text>
+<text x="517.88" y="379.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="37.12" lengthAdjust="spacingAndGlyphs">228.49</text>
+<text x="602.71" y="379.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="18.29" lengthAdjust="spacingAndGlyphs">M1</text>
+<rect x="30" y="390" width="3" height="30" rx="0" fill="#086C67" stroke="none" stroke-width="1"/>
+<text x="40.00" y="409.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="13.72" lengthAdjust="spacingAndGlyphs">08</text>
+<text x="76.00" y="409.27" fill="#07568D" font-size="11.70" font-weight="700" textLength="33.61" lengthAdjust="spacingAndGlyphs">M2-D</text>
+<text x="157.00" y="409.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="25.07" lengthAdjust="spacingAndGlyphs">GRU</text>
+<text x="250.00" y="409.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="33.08" lengthAdjust="spacingAndGlyphs">增长 F</text>
+<text x="335.00" y="409.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="35.77" lengthAdjust="spacingAndGlyphs">增量 D</text>
+<text x="412.74" y="409.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="30.26" lengthAdjust="spacingAndGlyphs">97.58</text>
+<text x="470.60" y="409.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="23.40" lengthAdjust="spacingAndGlyphs">4.08</text>
+<text x="517.88" y="409.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="37.12" lengthAdjust="spacingAndGlyphs">217.01</text>
+<text x="588.73" y="409.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="32.27" lengthAdjust="spacingAndGlyphs">M1-D</text>
+<rect x="30" y="420" width="600" height="30" rx="0" fill="#DDF3EF" stroke="none" stroke-width="1"/>
+<rect x="30" y="420" width="3" height="30" rx="0" fill="#086C67" stroke="none" stroke-width="1"/>
+<text x="40.00" y="439.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="13.72" lengthAdjust="spacingAndGlyphs">09</text>
+<text x="76.00" y="439.27" fill="#086C67" font-size="11.70" font-weight="700" textLength="48.30" lengthAdjust="spacingAndGlyphs">M2-Q-D</text>
+<text x="157.00" y="439.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="25.07" lengthAdjust="spacingAndGlyphs">GRU</text>
+<text x="250.00" y="439.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="36.40" lengthAdjust="spacingAndGlyphs">二次 Q</text>
+<text x="335.00" y="439.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="35.77" lengthAdjust="spacingAndGlyphs">增量 D</text>
+<text x="410.80" y="439.27" fill="#086C67" font-size="11.70" font-weight="700" textLength="32.20" lengthAdjust="spacingAndGlyphs">95.75</text>
+<text x="470.60" y="439.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="23.40" lengthAdjust="spacingAndGlyphs">0.89</text>
+<text x="517.88" y="439.27" fill="#086C67" font-size="11.70" font-weight="400" textLength="37.12" lengthAdjust="spacingAndGlyphs">213.34</text>
+<text x="588.73" y="439.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="32.27" lengthAdjust="spacingAndGlyphs">M2-D</text>
+<rect x="30" y="450" width="600" height="30" rx="0" fill="#F1F7FC" stroke="none" stroke-width="1"/>
+<polyline points="30,450 630,450" stroke="#A8C3D7" fill="none" stroke-linejoin="round" stroke-width="0.85" stroke-dasharray="none"/>
+<rect x="30" y="450" width="3" height="30" rx="0" fill="#5E4D91" stroke="none" stroke-width="1"/>
+<text x="40.00" y="469.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="13.72" lengthAdjust="spacingAndGlyphs">10</text>
+<text x="76.00" y="469.27" fill="#07568D" font-size="11.70" font-weight="700" textLength="19.25" lengthAdjust="spacingAndGlyphs">M3</text>
+<text x="157.00" y="469.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="59.48" lengthAdjust="spacingAndGlyphs">冻结 Qwen</text>
+<text x="250.00" y="469.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="11.70" lengthAdjust="spacingAndGlyphs">无</text>
+<text x="335.00" y="469.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="23.40" lengthAdjust="spacingAndGlyphs">水平</text>
+<text x="405.88" y="469.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="37.12" lengthAdjust="spacingAndGlyphs">123.93</text>
+<text x="463.74" y="469.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="30.26" lengthAdjust="spacingAndGlyphs">27.23</text>
+<text x="517.88" y="469.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="37.12" lengthAdjust="spacingAndGlyphs">280.95</text>
+<text x="602.71" y="469.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="18.29" lengthAdjust="spacingAndGlyphs">M1</text>
+<rect x="30" y="480" width="600" height="30" rx="0" fill="#F1F7FC" stroke="none" stroke-width="1"/>
+<rect x="30" y="480" width="3" height="30" rx="0" fill="#5E4D91" stroke="none" stroke-width="1"/>
+<text x="40.00" y="499.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="13.72" lengthAdjust="spacingAndGlyphs">11</text>
+<text x="76.00" y="499.27" fill="#07568D" font-size="11.70" font-weight="700" textLength="19.25" lengthAdjust="spacingAndGlyphs">M4</text>
+<text x="157.00" y="499.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="59.48" lengthAdjust="spacingAndGlyphs">冻结 Qwen</text>
+<text x="250.00" y="499.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="33.08" lengthAdjust="spacingAndGlyphs">增长 F</text>
+<text x="335.00" y="499.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="23.40" lengthAdjust="spacingAndGlyphs">水平</text>
+<text x="405.88" y="499.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="37.12" lengthAdjust="spacingAndGlyphs">125.31</text>
+<text x="463.74" y="499.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="30.26" lengthAdjust="spacingAndGlyphs">10.58</text>
+<text x="517.88" y="499.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="37.12" lengthAdjust="spacingAndGlyphs">288.44</text>
+<text x="602.71" y="499.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="18.29" lengthAdjust="spacingAndGlyphs">M3</text>
+<rect x="30" y="510" width="600" height="30" rx="0" fill="#F1F7FC" stroke="none" stroke-width="1"/>
+<rect x="30" y="510" width="3" height="30" rx="0" fill="#5E4D91" stroke="none" stroke-width="1"/>
+<text x="40.00" y="529.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="13.72" lengthAdjust="spacingAndGlyphs">12</text>
+<text x="76.00" y="529.27" fill="#07568D" font-size="11.70" font-weight="700" textLength="33.93" lengthAdjust="spacingAndGlyphs">M4-Q</text>
+<text x="157.00" y="529.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="59.48" lengthAdjust="spacingAndGlyphs">冻结 Qwen</text>
+<text x="250.00" y="529.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="36.40" lengthAdjust="spacingAndGlyphs">二次 Q</text>
+<text x="335.00" y="529.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="23.40" lengthAdjust="spacingAndGlyphs">水平</text>
+<text x="405.88" y="529.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="37.12" lengthAdjust="spacingAndGlyphs">137.62</text>
+<text x="463.74" y="529.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="30.26" lengthAdjust="spacingAndGlyphs">37.48</text>
+<text x="517.88" y="529.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="37.12" lengthAdjust="spacingAndGlyphs">322.12</text>
+<text x="602.71" y="529.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="18.29" lengthAdjust="spacingAndGlyphs">M4</text>
+<polyline points="30,540 630,540" stroke="#A8C3D7" fill="none" stroke-linejoin="round" stroke-width="0.85" stroke-dasharray="none"/>
+<rect x="30" y="540" width="3" height="30" rx="0" fill="#A9625D" stroke="none" stroke-width="1"/>
+<text x="40.00" y="559.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="13.72" lengthAdjust="spacingAndGlyphs">13</text>
+<text x="76.00" y="559.27" fill="#07568D" font-size="11.70" font-weight="700" textLength="33.61" lengthAdjust="spacingAndGlyphs">M3-D</text>
+<text x="157.00" y="559.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="59.48" lengthAdjust="spacingAndGlyphs">冻结 Qwen</text>
+<text x="250.00" y="559.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="11.70" lengthAdjust="spacingAndGlyphs">无</text>
+<text x="335.00" y="559.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="35.77" lengthAdjust="spacingAndGlyphs">增量 D</text>
+<text x="412.74" y="559.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="30.26" lengthAdjust="spacingAndGlyphs">98.39</text>
+<text x="470.60" y="559.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="23.40" lengthAdjust="spacingAndGlyphs">2.12</text>
+<text x="517.88" y="559.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="37.12" lengthAdjust="spacingAndGlyphs">222.69</text>
+<text x="602.71" y="559.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="18.29" lengthAdjust="spacingAndGlyphs">M3</text>
+<rect x="30" y="570" width="3" height="30" rx="0" fill="#A9625D" stroke="none" stroke-width="1"/>
+<text x="40.00" y="589.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="13.72" lengthAdjust="spacingAndGlyphs">14</text>
+<text x="76.00" y="589.27" fill="#07568D" font-size="11.70" font-weight="700" textLength="33.61" lengthAdjust="spacingAndGlyphs">M4-D</text>
+<text x="157.00" y="589.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="59.48" lengthAdjust="spacingAndGlyphs">冻结 Qwen</text>
+<text x="250.00" y="589.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="33.08" lengthAdjust="spacingAndGlyphs">增长 F</text>
+<text x="335.00" y="589.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="35.77" lengthAdjust="spacingAndGlyphs">增量 D</text>
+<text x="405.88" y="589.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="37.12" lengthAdjust="spacingAndGlyphs">100.51</text>
+<text x="470.60" y="589.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="23.40" lengthAdjust="spacingAndGlyphs">3.59</text>
+<text x="517.88" y="589.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="37.12" lengthAdjust="spacingAndGlyphs">229.12</text>
+<text x="588.73" y="589.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="32.27" lengthAdjust="spacingAndGlyphs">M3-D</text>
+<rect x="30" y="600" width="3" height="30" rx="0" fill="#A9625D" stroke="none" stroke-width="1"/>
+<text x="40.00" y="619.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="13.72" lengthAdjust="spacingAndGlyphs">15</text>
+<text x="76.00" y="619.27" fill="#07568D" font-size="11.70" font-weight="700" textLength="48.30" lengthAdjust="spacingAndGlyphs">M4-Q-D</text>
+<text x="157.00" y="619.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="59.48" lengthAdjust="spacingAndGlyphs">冻结 Qwen</text>
+<text x="250.00" y="619.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="36.40" lengthAdjust="spacingAndGlyphs">二次 Q</text>
+<text x="335.00" y="619.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="35.77" lengthAdjust="spacingAndGlyphs">增量 D</text>
+<text x="405.88" y="619.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="37.12" lengthAdjust="spacingAndGlyphs">103.98</text>
+<text x="470.60" y="619.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="23.40" lengthAdjust="spacingAndGlyphs">5.61</text>
+<text x="517.88" y="619.27" fill="#233E54" font-size="11.70" font-weight="400" textLength="37.12" lengthAdjust="spacingAndGlyphs">231.95</text>
+<text x="588.11" y="619.27" fill="#45647B" font-size="11.70" font-weight="400" textLength="32.89" lengthAdjust="spacingAndGlyphs">M4-Q</text>
+<polyline points="30,631 630,631" stroke="#CCDCE5" fill="none" stroke-linejoin="round" stroke-width="1.35" stroke-dasharray="none"/>
+<text x="31.00" y="660.60" fill="#086C67" font-size="12.60" font-weight="700" textLength="507.27" lengthAdjust="spacingAndGlyphs">M2-Q-D 的验证 MAE 最低，为 95.75 人。它使用普通 GRU、四周二次趋势和增量目标。</text>
+<text x="31.00" y="703.11" fill="#103554" font-size="14.00" font-weight="700" textLength="56.00" lengthAdjust="spacingAndGlyphs">如何读表</text>
+<text x="31.00" y="730.38" fill="#233E54" font-size="12.00" font-weight="400" textLength="505.32" lengthAdjust="spacingAndGlyphs">F 为增长特征，Q 为二次趋势，D 表示预测对数增量。冻结 Qwen 组先用 GRU 编码八周历史。</text>
+<text x="31.00" y="754.38" fill="#233E54" font-size="12.00" font-weight="400" textLength="504.43" lengthAdjust="spacingAndGlyphs">MAE 为平均绝对误差，RMSE 为均方根误差，SD 为 MAE 的种子间样本标准差，单位均为人。</text>
+<text x="31.00" y="778.38" fill="#233E54" font-size="12.00" font-weight="400" textLength="529.32" lengthAdjust="spacingAndGlyphs">三个基准各评分一次。神经网络取种子 42、43、44 的指标均值。对照组列给出一个优先比较对象。</text>
+<text x="31.00" y="818.23" fill="#45647B" font-size="11.60" font-weight="400" textLength="504.56" lengthAdjust="spacingAndGlyphs">在图册 PDF 中点击表格的任意一行，可跳到对应流程图。以上均为验证结果，独立测试尚未启用。</text>
+<polyline points="31,857 629,857" stroke="#CCDCE5" fill="none" stroke-linejoin="round" stroke-width="1" stroke-dasharray="none"/>
+<text x="31.00" y="879.87" fill="#45647B" font-size="10.60" font-weight="400" textLength="298.45" lengthAdjust="spacingAndGlyphs">研究方案第 4–5 章    /    论文表 4-2、表 5-1    /    补充材料 S1</text>
+<text x="577.01" y="880.01" fill="#07568D" font-size="11.00" font-weight="700" textLength="51.99" lengthAdjust="spacingAndGlyphs">16   /   18</text></svg>

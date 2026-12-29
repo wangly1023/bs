@@ -1,0 +1,31 @@
+{
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "x_scaling": "original level mean and SD",
+  "b_mean": -0.02033839592933896,
+  "b_sd": 0.42095196661862144,
+  "D": "(b-b_mean)/b_sd",
+  "R": "b/sd",
+  "sd": 1.5362591079006989,
+  "target": "b=log1p(Y)-log1p(last)",
+  "optimizer": "AdamW",
+  "lr": 0.0003,
+  "weight_decay": 0.01,
+  "batch": 16,
+  "delta": 1.0,
+  "clip": 1.0,
+  "patience": 5,
+  "epochs": 30,
+  "selection": "minimum validation MAE in counts",
+  "torch": "2.8.0+cpu"
+}

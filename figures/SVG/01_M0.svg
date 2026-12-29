@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="111 125 438 592" width="876" height="1184" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif"><rect x="111" y="125" width="438" height="592" fill="white"/><rect x="127.5" y="142.0" width="405" height="82" rx="13" fill="#E5F3FC" stroke="#8AB6D4" stroke-width="1.08"/>
+<text x="217.69" y="180.21" fill="#07568D" font-size="17.00" font-weight="700" textLength="224.61" lengthAdjust="spacingAndGlyphs">该州过去 8 周的新增住院人数</text>
+<text x="264.00" y="198.38" fill="#233E54" font-size="12.00" font-weight="400" textLength="132.00" lengthAdjust="spacingAndGlyphs">按时间排列，预测下一周</text>
+<polyline points="330,224.0 330,296.66666666666663" stroke="#798F9E" fill="none" stroke-linejoin="round" stroke-width="1.35" stroke-dasharray="none"/>
+<polyline points="326,292.66666666666663 330,297.66666666666663 334,292.66666666666663" stroke="#798F9E" fill="none" stroke-linejoin="round" stroke-width="1.35" stroke-dasharray="none"/>
+<rect x="127.5" y="300.66666666666663" width="405" height="82" rx="13" fill="#E5F3FC" stroke="#8AB6D4" stroke-width="1.08"/>
+<text x="270.50" y="338.87" fill="#07568D" font-size="17.00" font-weight="700" textLength="119.00" lengthAdjust="spacingAndGlyphs">取窗口最后一周</text>
+<text x="246.36" y="357.05" fill="#233E54" font-size="12.00" font-weight="400" textLength="167.28" lengthAdjust="spacingAndGlyphs">记本周实际新增住院人数为 Y(t)</text>
+<polyline points="330,382.66666666666663 330,455.3333333333333" stroke="#798F9E" fill="none" stroke-linejoin="round" stroke-width="1.35" stroke-dasharray="none"/>
+<polyline points="326,451.3333333333333 330,456.3333333333333 334,451.3333333333333" stroke="#798F9E" fill="none" stroke-linejoin="round" stroke-width="1.35" stroke-dasharray="none"/>
+<rect x="127.5" y="459.3333333333333" width="405" height="82" rx="13" fill="#ECE9FA" stroke="#A297CF" stroke-width="1.08"/>
+<text x="236.50" y="497.54" fill="#5E4D91" font-size="17.00" font-weight="700" textLength="187.00" lengthAdjust="spacingAndGlyphs">假设下一周人数保持不变</text>
+<text x="234.71" y="515.71" fill="#233E54" font-size="12.00" font-weight="400" textLength="190.59" lengthAdjust="spacingAndGlyphs">对应的预测对数增量为 0，无需训练</text>
+<polyline points="330,541.3333333333333 330,614.0" stroke="#798F9E" fill="none" stroke-linejoin="round" stroke-width="1.35" stroke-dasharray="none"/>
+<polyline points="326,610.0 330,615.0 334,610.0" stroke="#798F9E" fill="none" stroke-linejoin="round" stroke-width="1.35" stroke-dasharray="none"/>
+<rect x="127.5" y="618.0" width="405" height="82" rx="13" fill="#DFF4F0" stroke="#6EB4AA" stroke-width="1.08"/>
+<text x="253.50" y="656.21" fill="#086C67" font-size="17.00" font-weight="700" textLength="153.00" lengthAdjust="spacingAndGlyphs">下一周新增住院人数</text>
+<text x="294.13" y="674.38" fill="#233E54" font-size="12.00" font-weight="400" textLength="71.73" lengthAdjust="spacingAndGlyphs">预测值 = Y(t)</text></svg>

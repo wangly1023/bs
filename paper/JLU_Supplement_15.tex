@@ -1,0 +1,449 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+
+\documentclass[UTF8,a4paper,zihao=-4,fontset=fandol]{ctexart}
+
+% ===== 个人信息及排版开关 =====
+\newcommand{\TitleA}{基于早期指数增长特征与大语言模型的}
+\newcommand{\TitleB}{流感住院人数短期预测研究} % 单行题目时留空 {}
+
+% ===== 版式 =====
+\usepackage[left=3.18cm,right=3.18cm,top=2.54cm,bottom=2.54cm,
+ headheight=1.5cm,footskip=1.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,bm,graphicx,booktabs,caption,fancyhdr,lastpage}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{244359}
+\definecolor{marine}{HTML}{006D65}
+\definecolor{rust}{HTML}{A54A2F}
+\definecolor{rulecolor}{HTML}{CBD8DD}
+\definecolor{wash}{HTML}{EAF3F2}
+\newcommand{\mA}{\mathrm{MAE}}
+\newcommand{\diff}{\mathrm{d}}
+\newcommand{\Tsize}{\zihao{5}\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{5pt}}
+\newcommand{\tabnote}[1]{\par\vspace{2pt}\noindent\begin{minipage}{.98\linewidth}\zihao{-5}\linespread{1.18}\selectfont #1\end{minipage}}
+\newcommand{\bpage}{\par\newpage}
+\newcommand{\plotfont}{\zihao{-5}\sffamily}
+
+\setlength{\textfloatsep}{11pt}
+\setlength{\intextsep}{10pt}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{3pt}
+\raggedbottom
+\usepackage[unicode,hidelinks]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+
+\hypersetup{pdftitle={\TitleA\TitleB\quad 补充材料}}
+\linespread{1.35}
+\setlength{\parindent}{2em}
+\setlength{\emergencystretch}{2em}
+\captionsetup{font=small,labelsep=quad,hypcap=false}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\zihao{5}吉林大学本科毕业论文\quad 补充材料}
+\fancyhead[R]{\zihao{5}流感住院人数短期预测研究}
+\fancyfoot[C]{\zihao{-5}S\,\thepage\quad /\quad\pageref*{LastPage}}
+\newcommand{\Sec}[2]{\clearpage\pdfbookmark[1]{#1\quad #2}{#1}\noindent{\heiti\zihao{3}\color{ink}#1\quad #2}\par\smallskip}
+\newcommand{\Sub}[1]{\par\medskip\noindent{\heiti\color{marine}#1}\par\nobreak}
+\begin{document}
+% [W1D1] 从旧七组走到十五组｜核对 §1.3 与表 4-2。保留 M4 减 M3，写清六对目标比较和四对 F 减 Q。
+% [W3D1] 从逐条预测重建主表｜先写 M4 减 M3 的三个种子结果，再比较两条路径、三种输入下的目标差。
+\Sec{S1}{十五组主实验的验证误差}
+\noindent{\heiti\TitleA\TitleB}\par\smallskip
+本材料与正文使用相同的 520 个验证州周。S1 和 S2 报告十五组主实验及二次趋势推导。S3 单列三组标签尺度对照。S4 至 S6 检查住院规模、增长阶段和时间窗口的影响。S7 预留独立测试表。差值均以前者减后者，负值表示前者误差较低。
+
+\begin{center}
+\captionof{table}{三种基准、八组核心模型及四组二次趋势对照（人）}\label{tab:main}
+\Tsize\renewcommand{\arraystretch}{.94}
+\begin{tabular}{lrrrrrr}
+\toprule
+模型 & MAE & 种子间标准差 & RMSE & A 组 & B 组 & C 组\\
+\midrule
+M0 & 139.00 & -- & 270.22 & 182.09 & 200.28 & 100.37\\
+E & 137.54 & -- & 366.37 & 162.39 & 364.80 & 57.15\\
+Ridge-8 & 109.69 & -- & 252.06 & 192.91 & 175.53 & 50.98\\
+\midrule
+M1 & 140.21 & 1.08 & 354.00 & 229.65 & 229.67 & 71.46\\
+M2 & 118.84 & 3.93 & 281.87 & 187.21 & 189.03 & 65.72\\
+M2-Q & 133.70 & 3.71 & 318.08 & 188.33 & 235.71 & 77.37\\
+\midrule
+M1-D & 101.63 & 0.58 & 228.49 & 151.09 & 180.01 & 54.86\\
+M2-D & 97.58 & 4.08 & 217.01 & 132.77 & 190.89 & 52.94\\
+M2-Q-D & 95.75 & 0.89 & 213.34 & 128.69 & 192.79 & 51.03\\
+\midrule
+M3 & 123.93 & 27.23 & 280.95 & 194.89 & 193.16 & 69.91\\
+M4 & 125.31 & 10.58 & 288.44 & 164.56 & 230.66 & 75.13\\
+M4-Q & 137.62 & 37.48 & 322.12 & 208.64 & 239.10 & 73.81\\
+\midrule
+M3-D & 98.39 & 2.12 & 222.69 & 145.12 & 176.08 & 53.10\\
+M4-D & 100.51 & 3.59 & 229.12 & 136.76 & 190.76 & 56.29\\
+M4-Q-D & 103.98 & 5.61 & 231.95 & 136.84 & 199.21 & 59.84\\
+\bottomrule
+\end{tabular}
+\tabnote{注 \quad 各组按人数评分。神经网络先逐种子计算指标再平均，标准差针对 MAE。A、B、C 分别对应增长未放缓、增长放缓与增长非正。}
+\end{center}
+
+\Sub{如何解释模型编号}
+M1、M2 使用普通 GRU，M3、M4 在 GRU 后接入冻结 Qwen3-1.7B。M1、M3 无辅助输入，M2、M4 默认加入增长特征 F。后缀 Q 表示以二次趋势替换 F，D 表示预测标准化对数增量。M0 延续末周人数，E 延续最近两周的平均对数增长率，Ridge-8 用八周对数水平预测增量。三个基准不依赖随机种子。
+
+% [W4D2] 核查权重、版本与验证回读｜记录文件路径及回读状态，标注缺口。保留 CPU 与 GPU 跨批次比较的限制。
+\Sub{证据来源}
+主表使用三个确定性基准与十二组网络的三个共同种子，合计 $39\times520=20\,280$ 条预测。六组普通 GRU 另有种子 45 至 51 的结果。计入这些重复后，研究方案内嵌 $81\times520=42\,120$ 条预测，均按州和目标周对齐。重复训练不增加独立验证样本量。
+
+% [W1D3] 从增长特征恢复末周水平｜在 §2.4 写清截断条件、八周输入及末四周特征的关系。
+% [W2D6] 推导四周二次趋势 Q｜在 S2 推出曲率恒等式。在正文说明同跨度、同维度和相同分支容量。
+\clearpage\begingroup\linespread{1.3}\selectfont\Sec{S2}{四周二次趋势与增长特征}
+\Sub{同一窗口的两种表示}
+令 $u_t=\log(1+Y_t)$，$\hat r_t=(u_t-u_{t-2})/2$，$\Delta\hat r_t=\hat r_t-\hat r_{t-1}$。增长表示为
+\[
+ F_t=(\hat r_t,\Delta\hat r_t,\max\{0,u_t+\hat r_t\})^\top .
+\]
+为判断增长特征的作用能否由一般局部趋势表示替代，取 $\tau=-3,-2,-1,0$，对最近四周对数水平等权拟合 $a+b\tau+c_2\tau^2/2$。令 $H$ 的各行为 $(1,\tau,\tau^2/2)$，$U=(u_{t-3},u_{t-2},u_{t-1},u_t)^\top$，则 $Q_t=(a,b,c_2)^\top=(H^\top H)^{-1}H^\top U$。矩阵 $(H^\top H)^{-1}H^\top$ 的第三行为 $(1,-1,-1,1)/2$，故
+\[
+c_2=(u_t-u_{t-1}-u_{t-2}+u_{t-3})/2=\Delta\hat r_t .
+\]
+两种表示具有相同的历史跨度、输入维度与辅助网络容量，并共享一个曲率分量。因此，比较 F 和 Q 可以评价两套局部表示的相对作用，但不能单独识别曲率的贡献。
+% [W3D2] 核对交互差与四对 F 减 Q｜分开写交互差与表示比较。补充普通 GRU 十种子下 F 与 Q 排序的变化。
+\Sub{四组配对比较}
+固定预测结构和监督目标，将输入分支的 $F_t$ 替换成 $Q_t$。两种输入均在训练期逐列标准化，经过结构相同、独立训练的辅助网络。下表中的差值按增长特征组减二次趋势组计算，取共同种子 42、43、44 的平均值。
+\begin{center}
+\captionof{table}{相同预测设置下两种局部表示的差异（人）}\label{tab:trend}
+\Tsize
+\begin{tabular}{llrrr}
+\toprule
+增长特征 & 二次趋势 & $F$ 组 MAE & $Q$ 组 MAE & 配对差\\
+\midrule
+M2 & M2-Q & 118.84 & 133.70 & $-14.87$\\
+M2-D & M2-Q-D & 97.58 & 95.75 & $+1.83$\\
+M4 & M4-Q & 125.31 & 137.62 & $-12.31$\\
+M4-D & M4-Q-D & 100.51 & 103.98 & $-3.47$\\
+\bottomrule
+\end{tabular}
+\end{center}
+两条预测路径在水平目标下均表现为 $F$ 组平均误差较低。改为增量预测后，普通 GRU 的排序发生变化，冻结 Qwen 仍以 $F$ 组误差较低。表中只有四种配置，且 M4-Q 的种子间波动较大，不能据此推断某种局部表示普遍占优。
+
+% [W1D1] 从旧七组走到十五组｜核对 §1.3 与表 4-2。保留 M4 减 M3，写清六对目标比较和四对 F 减 Q。
+\Sub{一个窗口的手算核对}
+截至 2025 年 1 月 4 日，加州最近四周为 1,521、2,564、3,866、4,025 人。代入得到 $\hat r_t\approx0.2254$，$\Delta\hat r_t<0$。该窗口属于 B 组。两种表示的曲率项相同，指数外推仍达 5,042.91 人。下一周实测为 3,266 人，仅用于评分。
+\clearpage\endgroup
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% [W2D1] 核对水平与增量标签｜区分 Huber 训练损失与人数 MAE 早停。注明 R 只在 S3 讨论。
+% [W2D7] 第二周复盘与训练口径核查｜核对 §4.3 的随机种子、设备及评分方式，列出仍需查训练日志的项目。
+\begingroup\zihao{5}\linespread{1.17}\selectfont\Sec{S3}{标签尺度对照与十种子复核}
+\Sub{保持损失函数在对数尺度上的阈值}
+仅在补充材料中增加 M1-R、M2-R 和 M2-Q-R，分别对应无分支、增长特征与二次趋势。三组均使用普通 GRU，不计入正文 15 组。令 $d_{t+1}=u_{t+1}-u_t$。
+\begin{center}
+\captionof{table}{训练标签与输出还原}\label{tab:targets}
+\Tsize
+\begin{tabular}{lll}
+\toprule
+目标 & 训练标签 $z$ & 还原后的 $\widehat u_{t+1}$\\
+\midrule
+对数水平 & $(u_{t+1}-\mu_u)/s_u$ & $\mu_u+s_u\widehat z$\\
+标准化增量 D & $(d_{t+1}-\mu_d)/s_d$ & $u_t+\mu_d+s_d\widehat z$\\
+同尺度增量 R & $d_{t+1}/s_u$ & $u_t+s_u\widehat z$\\
+\bottomrule
+\end{tabular}
+\end{center}
+训练期估计得到 $\mu_u=4.39736$，$s_u=1.53626$，$\mu_d=-0.02034$，$s_d=0.42095$。D 和 R 都以对数增量作为预测对象。R 沿用原水平的标准差，未直接预测两周的绝对人数差。所有组统一按 $\widehat Y_{t+1}=\max\{0,\exp(\widehat u_{t+1})-1\}$ 还原。
+
+对数误差为 $\epsilon=\widehat u_{t+1}-u_{t+1}$。Huber 损失由二次段转入线性段的界点在水平组与 R 组均为 $|\epsilon|=s_u$，在 D 组为 $|\epsilon|=s_d$。相同分母仍不能固定初始化、优化路径和最佳轮次。
+\begin{center}
+\captionof{table}{同尺度增量对照在三个共同种子下的验证误差（人）}\label{tab:supp}
+\Tsize
+\begin{tabular}{lrrrrrr}
+\toprule
+模型 & MAE & 种子间标准差 & RMSE & A 组 & B 组 & C 组\\
+\midrule
+M1-R & 99.44 & 0.44 & 222.57 & 138.53 & 190.18 & 53.76\\
+M2-R & 97.77 & 6.69 & 216.82 & 126.44 & 194.65 & 55.09\\
+M2-Q-R & 94.57 & 4.53 & 210.49 & 117.91 & 201.06 & 51.45\\
+\bottomrule
+\end{tabular}
+\end{center}
+M2-Q-R 在三个种子下的 MAE 为 94.57 人，比 M2-Q-D 低约 1.18 人。三组 R 仅用于检验缩放方式，未进入主实验排名或独立测试计划。
+\begin{center}
+\captionof{table}{普通 GRU 十种子验证 MAE 的均值与标准差（人）}\label{tab:ten}
+\Tsize
+\begin{tabular}{lrrr}
+\toprule
+基础模型 & 对数水平 & 标准化增量 D & 同尺度增量 R\\
+\midrule
+M1 & $153.21\pm20.28$ & $102.16\pm0.84$ & $99.36\pm1.35$\\
+M2 & $125.84\pm12.93$ & $97.43\pm2.28$ & $98.37\pm4.64$\\
+M2-Q & $134.28\pm18.20$ & $96.79\pm1.72$ & $96.70\pm4.01$\\
+\bottomrule
+\end{tabular}
+\end{center}
+在三种输入配置中，D 和 R 各自的十次训练均比相同种子的水平模型误差低。就增量模型而言，M2-D 相对 M1-D 有九个种子改善，M2-D 相对 M2-Q-D 只有四个种子改善。M2-Q-D 比 M2-D 的平均误差低 0.64 人，差距小于三种子下的 1.83 人。两种局部趋势表示的排序应结合种子波动理解。
+
+十个种子为 42 至 51，包含表~\ref{tab:main} 和表~\ref{tab:supp} 的前三个。保持水平组的缩放分母后改善仍存在，说明分母变化不足以单独解释增量组的收益。重复种子只反映同一验证季的训练波动。
+
+\clearpage\endgroup
+
+
+% [W3D3] 找出高住院水平窗口｜写明阈值来源、探索性质与十种子口径，再按样本数加权还原全季差。
+\clearpage\begingroup\linespread{1.08}\selectfont\renewcommand{\Tsize}{\zihao{5}\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{5pt}}\Sec{S4}{高住院水平窗口的分组与贡献}
+本节对应正文第 5.3 节。对每个州 $s$，只从目标周属于训练期的窗口读取末周输入。以这些输入的最大值为 $L_s$。若验证窗口的末周人数严格大于 $L_s$，记该窗口为 $H$ 组。等于阈值的窗口保留在 $H^c$。该分组由验证数据中的误差现象引出。
+
+\begin{center}
+\captionof{table}{分州阈值、高水平窗口数和各州全期 MAE 差}
+\Tsize
+\begin{tabular}{lrrrrrrrr}
+\toprule
+州编号 & $L_s$ & $H$ & A & B & C & 目标差 & 水平分支差 & 增量分支差\\
+\midrule
+06 & 3159 & 7 & 3 & 1 & 3 & $-130.73$ & $-74.91$ & $-8.85$\\
+12 & 1411 & 10 & 3 & 3 & 4 & $-81.13$ & $-53.16$ & $-4.60$\\
+13 & 1132 & 4 & 1 & 3 & 0 & $-4.30$ & $+7.45$ & $+3.75$\\
+17 & 1097 & 10 & 3 & 3 & 4 & $-14.84$ & $-10.33$ & $-5.86$\\
+26 & 1127 & 6 & 1 & 3 & 2 & $-7.69$ & $+1.65$ & $-1.96$\\
+36 & 1698 & 8 & 1 & 5 & 2 & $-64.52$ & $-36.07$ & $+2.50$\\
+37 & 1076 & 6 & 1 & 3 & 2 & $-0.65$ & $+2.68$ & $-4.59$\\
+39 & 972 & 11 & 2 & 4 & 5 & $-40.70$ & $-32.08$ & $-15.52$\\
+42 & 1296 & 12 & 2 & 5 & 5 & $-124.85$ & $-70.27$ & $-9.23$\\
+48 & 2179 & 6 & 2 & 2 & 2 & $-41.09$ & $-8.72$ & $-2.95$\\
+
+\midrule
+总体 & -- & 80 & 19 & 32 & 29 & $-51.05$ & $-27.38$ & $-4.73$\\
+\bottomrule
+\end{tabular}
+\tabnote{注 \quad A、B、C 为各州 $H$ 组内的阶段计数。右三列依次为 M1-D 减 M1、M2 减 M1、M2-D 减 M1-D，按每州完整 52 周及十个种子计算，末行报告全期总体均值。}
+\end{center}
+编号 06、12、13、17、26 分别为加利福尼亚、佛罗里达、佐治亚、伊利诺伊、密歇根，36、37、39、42、48 分别为纽约、北卡罗来纳、俄亥俄、宾夕法尼亚、得克萨斯。
+
+% [W3D4] 核对两种误差尺度的净贡献｜写清分子、分母和单位。解释净贡献与样本占比的差别，保留组外结果。
+\Sub{总误差贡献与组内平均差}
+设 $a_i$ 为州周 $i$ 各种子绝对误差差的均值。全期差值与高水平组净贡献为
+\[
+\overline D=\frac{80}{520}\overline D_H+\frac{440}{520}\overline D_{H^c},
+\qquad
+C_H=\frac{\sum_{i\in H}a_i}{\sum_{i\in\mathcal V}a_i}.
+\]
+分母为零时 $C_H$ 无定义。两部分贡献异号时，比值可超过 100\%。例如 M2 减 M1 的两项加权贡献约为 $-29.56$ 和 $+2.18$ 人，合计 $-27.38$ 人。其余窗口的损失抵消了部分高水平窗口的收益。$C_H$ 描述有符号的净变化，不能理解为受益窗口的比例。
+
+\smallskip{\zihao{5}\linespread{1.13}\selectfont
+\noindent\textcolor{marine}{\heiti 误差尺度复核}\quad 将人数绝对误差换为 $|\log(1+\widehat Y)-\log(1+Y)|$，保持十个种子的预测和分组不变。按 M1-D 减 M1 计算误差差，以未舍入值计算 $C_H$。\par
+\smallskip
+\noindent\makebox[\linewidth]{\begin{tabular}{lrrrr}
+\toprule
+评价尺度 & $\overline D_H$（80） & $\overline D_{H^c}$（440） & $\overline D$（520） & $C_H$\\
+\midrule
+人数 & $-305.58457$ & $-4.77205$ & $-51.05090$ & $92.1\%$\\
+对数 & $-0.13089$ & $-0.01330$ & $-0.03139$ & $64.1\%$\\
+\bottomrule
+\end{tabular}}\par}
+
+% [W3D7] 第三周复盘与证据抽查｜核对表 5-1 至 5-4、图 5-1 的单位和脚注，保存第三周稿。
+\Sub{交互差对训练重复次数的敏感性}
+% [W3D5] 用阶段差还原全季差｜用 M4-D 减 M3-D 解释 A 组的改善怎样被 B、C 两组抵消。
+% [W3D6] 从加州个例回到放缓阶段｜图注写明预测起点、目标周及种子 42。用冻结增量组说明偏差与 MAE 的差异。
+三个种子下，普通 GRU 的全期、$H$ 和 $H^c$ 组交互差分别为 $+17.33$、$+139.97$ 和 $-4.97$ 人。扩展到十个种子后为 $+22.65$、$+168.48$ 和 $-3.87$ 人。两次汇总的方向一致，但不能当作独立验证。十州训练窗口的共同阈值为 3,159 人，$H$ 中仅 21 个窗口超过这一阈值。\clearpage\endgroup\Sec{S5}{增长放缓阶段的误差方向}
+两周平均增速为 $\hat r_t=(u_t-u_{t-2})/2$，增速变化为 $\Delta\hat r_t=\hat r_t-\hat r_{t-1}$。二者均由预测时已知的历史决定。相同目标周的不同州可处于不同阶段。
+\begin{center}
+\captionof{table}{验证样本的阶段构成}
+\Tsize
+\begin{tabular}{lllrr}
+\toprule
+分组 & 历史条件 & 含义 & 州周数 & 不同目标周数\\
+\midrule
+A & $\hat r_t>0,\ \Delta\hat r_t\geq0$ & 增长未放缓 &137&33\\
+B & $\hat r_t>0,\ \Delta\hat r_t<0$ & 增长放缓 &89&28\\
+C & $\hat r_t\leq0$ & 增长非正 &294&43\\
+\bottomrule
+\end{tabular}
+\end{center}
+令 $e=\widehat Y-Y$，记 $P_+=\overline{\mathbf1\{e>0\}}$，$A_+=\overline{\max(e,0)}$，$A_-=\overline{\max(-e,0)}$。三者均以全组州周为分母，各种子分别计算后再平均。故 $\mA=A_++A_-$，$\mathrm{Bias}=A_+-A_-$。例如，$A_+$ 表示所有窗口平均承担的高估量，并非只在发生高估的窗口求均值。
+\begin{center}
+\captionof{table}{B 组高估比例和高低估量分解}
+\Tsize\renewcommand{\arraystretch}{.96}
+\begin{tabular}{lrrrrr}
+\toprule
+模型 & $P_+$（\%） & $A_+$（人） & $A_-$（人） & MAE（人） & Bias（人）\\
+\midrule
+M0 & 40.45 & 103.18 & 97.10 & 200.28 & $+6.08$\\
+E & 65.17 & 330.15 & 34.65 & 364.80 & $+295.50$\\
+Ridge-8 & 49.44 & 84.35 & 91.18 & 175.53 & $-6.83$\\
+M1 & 51.31 & 75.42 & 154.24 & 229.67 & $-78.82$\\
+M2 & 47.57 & 63.04 & 125.99 & 189.03 & $-62.95$\\
+M2-Q & 45.69 & 80.33 & 155.38 & 235.71 & $-75.06$\\
+M1-D & 50.56 & 109.27 & 70.74 & 180.01 & $+38.54$\\
+M2-D & 49.81 & 117.55 & 73.34 & 190.89 & $+44.21$\\
+M2-Q-D & 52.81 & 113.65 & 79.15 & 192.79 & $+34.50$\\
+M3 & 53.18 & 96.63 & 96.53 & 193.16 & $+0.10$\\
+M4 & 43.82 & 121.05 & 109.61 & 230.66 & $+11.44$\\
+M4-Q & 40.45 & 71.72 & 167.39 & 239.10 & $-95.67$\\
+M3-D & 53.56 & 112.29 & 63.78 & 176.08 & $+48.51$\\
+M4-D & 47.94 & 97.44 & 93.32 & 190.76 & $+4.12$\\
+M4-Q-D & 51.31 & 102.23 & 96.98 & 199.21 & $+5.25$\\
+
+
+
+
+
+
+
+
+
+
+
+\bottomrule
+\end{tabular}
+\end{center}
+指数外推 E 在 89 个窗口中高估 58 次，平均高估量约为低估量的 9.5 倍。M4-D 相比 M3-D 的平均高估量减少，但平均低估量增加更多，故 MAE 上升 14.68 人。
+
+M4-D 减 M3-D 的三阶段配对差分别为 $-8.3541$、$+14.6813$ 和 $+3.1910$ 人。按样本数加权后，三组对全期的贡献依次约为 $-2.2010$、$+2.5128$ 和 $+1.8041$ 人，合计约 $+2.12$ 人。
+% [W4D1] 检验连续四周的影响｜说明仅重新评分，未重训或重新选轮次。区分时段敏感性与置信区间。
+\Sec{S6}{随机种子与连续四周敏感性}
+\begin{center}
+\captionof{table}{普通 GRU 的逐种子配对差（人）}
+\Tsize
+\begin{tabular}{rrrrrr}
+\toprule
+种子 & M1-D 减 M1 & M2-D 减 M2 & 水平分支差 & 增量分支差 & $J$\\
+\midrule
+42 & $-39.56$ & $-18.95$ & $-26.24$ & $-5.63$ & $+20.61$\\
+43 & $-38.10$ & $-24.14$ & $-20.51$ & $-6.55$ & $+13.96$\\
+44 & $-38.08$ & $-20.67$ & $-17.38$ & $+0.03$ & $+17.41$\\
+45 & $-75.36$ & $-58.00$ & $-21.42$ & $-4.06$ & $+17.36$\\
+46 & $-56.28$ & $-28.23$ & $-30.86$ & $-2.80$ & $+28.06$\\
+47 & $-43.06$ & $-38.27$ & $-8.28$ & $-3.49$ & $+4.79$\\
+48 & $-81.88$ & $-27.29$ & $-61.66$ & $-7.06$ & $+54.59$\\
+49 & $-43.36$ & $-31.96$ & $-17.94$ & $-6.55$ & $+11.39$\\
+50 & $-73.51$ & $-22.73$ & $-57.47$ & $-6.69$ & $+50.78$\\
+51 & $-21.31$ & $-13.79$ & $-12.01$ & $-4.49$ & $+7.52$\\
+
+\midrule
+均值 & $-51.05$ & $-28.40$ & $-27.38$ & $-4.73$ & $+22.65$\\
+\bottomrule
+\end{tabular}
+\tabnote{注 \quad 水平和增量分支差分别为 M2 减 M1 和 M2-D 减 M1-D，$J$ 为后者减前者。}
+\end{center}
+对于每个连续四周窗口，将该窗口内十州的全部记录一同暂去，不改变模型参数。在其余 48 周重算平均差。52 周产生 49 个窗口，可用研究方案中的代码复算。下表的负差州数和周数均由完整验证期计算。
+\begin{center}
+\captionof{table}{按州、按周和暂去连续四周的结果（人）}
+\Tsize\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+对照 & 种子数 & 全期差 & 负差州数 & 负差周数 & 去二月 & 暂去四周范围\\
+\midrule
+M4 减 M3 & 3 & $+1.38$ & 3 & 34 & $+3.10$ & $[-10.29,10.66]$\\
+M4-D 减 M3-D & 3 & $+2.12$ & 5 & 29 & $+6.50$ & $[-5.21,6.50]$\\
+M2 减 M1 & 3 & $-21.38$ & 7 & 18 & $-0.67$ & $[-25.71,-0.67]$\\
+M1-D 减 M1 & 10 & $-51.05$ & 10 & 29 & $-19.41$ & $[-55.90,-18.65]$\\
+M2-D 减 M2 & 10 & $-28.40$ & 10 & 36 & $-13.56$ & $[-31.02,-11.30]$\\
+M2-D 减 M1-D & 10 & $-4.73$ & 8 & 32 & $+2.06$ & $[-9.77,2.06]$\\
+M2-D 减 Ridge-8 & 10 & $-12.26$ & 10 & 30 & $-2.73$ & $[-17.32,-2.73]$\\
+GRU 交互差 $J$ & 10 & $+22.65$ & 3 & 28 & $+5.86$ & $[5.07,26.57]$\\
+
+\bottomrule
+\end{tabular}
+\tabnote{注 \quad 去二月指暂去 2025 年 2 月 1、8、15、22 日结束的四周。区间为最小值与最大值。$J$ 的正负表示分支差变化的方向，不代表单一模型的优劣。}
+\end{center}
+M4 在 34 周的十州平均绝对误差小于 M3，但仅 3 个州的全年平均误差降低。作为另一例，M4-Q 三次 MAE 为 124.43、108.52、179.92 人。若暂去种子 44，M4 相对 M4-Q 的平均差由 $-12.31$ 变为 $+13.61$ 人。所有正式汇总保留种子 44。
+% [W4D2] 核查权重、版本与验证回读｜记录文件路径及回读状态，标注缺口。保留 CPU 与 GPU 跨批次比较的限制。
+% [W4D5] 在验证集演练独立评价｜冻结模型清单、主比较、方向、训练期统计量与阈值规则。只核表头与公式。
+% [W4D6] 逐页核对正文和补充材料｜删重复叙述，核对图 3-1、图 5-1、图 5-2 和正文各表。核准个人信息与致谢。
+% [W4D7] 模拟答辩与归档｜保存第四周修订稿、补充材料、复核记录和待办清单。原始文件另存。
+\clearpage\zihao{5}\linespread{1.19}\selectfont\renewcommand{\Tsize}{\zihao{-5}\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.03}}\Sec{S7}{独立测试方案与结果预留}
+计划目标周为 2025 年 7 月 5 日至 2026 年 6 月 27 日，共十州、52 周。独立测试尚未启用。下表留空表示未评估。研究方案不含该时间段的记录。
+
+沿用训练期标准化参数、当前验证选定的权重和共同种子 42、43、44。每次用前八周已知实测值预测下一周，按州和目标周配对，不以测试误差调整模型或阈值。主比较为 M4 减 M3。M4-D 减 M3-D 为补充比较，规模与阶段分组单独报告。
+\begin{center}
+\captionof{table}{独立测试期总体与分阶段误差（人）}\label{tab:test}
+\Tsize\renewcommand{\arraystretch}{1.07}
+\begin{tabular}{lrrrrrr}
+\toprule
+模型 & \quad MAE & 种子间标准差 & RMSE & A 组 MAE & B 组 MAE & C 组 MAE\\
+\midrule
+M0      & & & & & & \\
+E       & & & & & & \\
+Ridge-8 & & & & & & \\
+\midrule
+M1      & & & & & & \\
+M2      & & & & & & \\
+M2-Q    & & & & & & \\
+M1-D    & & & & & & \\
+M2-D    & & & & & & \\
+M2-Q-D  & & & & & & \\
+\midrule
+M3      & & & & & & \\
+M4      & & & & & & \\
+M4-Q    & & & & & & \\
+M3-D    & & & & & & \\
+M4-D    & & & & & & \\
+M4-Q-D  & & & & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\captionof{table}{独立测试期配对 MAE 差（人）}\label{tab:testpair}
+\Tsize\renewcommand{\arraystretch}{.90}
+\begin{tabular}{lrrrr}
+\toprule
+配对比较 & \qquad 总体 & \quad A 组 & \quad B 组 & \quad C 组\\
+\midrule
+M4 减 M3 & & & &\\
+M4-D 减 M3-D & & & &\\
+M2 减 M1 & & & &\\
+M2-D 减 M1-D & & & &\\
+M1-D 减 M1 & & & &\\
+M2-D 减 M2 & & & &\\
+M2-Q-D 减 M2-Q & & & &\\
+M3-D 减 M3 & & & &\\
+M4-D 减 M4 & & & &\\
+M4-Q-D 减 M4-Q & & & &\\
+M2 减 M2-Q & & & &\\
+M2-D 减 M2-Q-D & & & &\\
+M4 减 M4-Q & & & &\\
+M4-D 减 M4-Q-D & & & &\\
+M2-D 减 Ridge-8 & & & &\\
+GRU 交互差 $J$ & & & &\\
+Qwen 交互差 $J$ & & & &\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+另按 S4 的固定州阈值记录 $H$ 和 $H^c$ 的实际样本量、两组误差差与净贡献。如某组为空则标注不可计算。验证和测试分表报告，不跨期合并。
+\end{document}

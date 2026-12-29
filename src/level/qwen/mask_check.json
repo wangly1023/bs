@@ -1,0 +1,5 @@
+{
+  "max_abs_output_gap": 0.0,
+  "max_abs_gradient_gap": 0.0,
+  "cross_sample_grad": 0.0
+}

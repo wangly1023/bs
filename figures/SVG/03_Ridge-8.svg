@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="111 125 438 592" width="876" height="1184" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif"><rect x="111" y="125" width="438" height="592" fill="white"/><rect x="127.5" y="142.0" width="405" height="76" rx="13" fill="#E5F3FC" stroke="#8AB6D4" stroke-width="1.08"/>
+<text x="217.69" y="177.21" fill="#07568D" font-size="17.00" font-weight="700" textLength="224.61" lengthAdjust="spacingAndGlyphs">该州过去 8 周的新增住院人数</text>
+<text x="252.00" y="195.38" fill="#233E54" font-size="12.00" font-weight="400" textLength="156.00" lengthAdjust="spacingAndGlyphs">每个窗口对应一个下周预测值</text>
+<polyline points="330,218.0 330,258.5" stroke="#798F9E" fill="none" stroke-linejoin="round" stroke-width="1.35" stroke-dasharray="none"/>
+<polyline points="326,254.5 330,259.5 334,254.5" stroke="#798F9E" fill="none" stroke-linejoin="round" stroke-width="1.35" stroke-dasharray="none"/>
+<rect x="127.5" y="262.5" width="405" height="76" rx="13" fill="#E5F3FC" stroke="#8AB6D4" stroke-width="1.08"/>
+<text x="254.50" y="297.70" fill="#07568D" font-size="17.00" font-weight="700" textLength="151.01" lengthAdjust="spacingAndGlyphs">构造八维对数向量 x</text>
+<text x="220.08" y="315.88" fill="#233E54" font-size="12.00" font-weight="400" textLength="219.83" lengthAdjust="spacingAndGlyphs">逐周计算 u = ln(1 + Y)，保留原对数尺度</text>
+<polyline points="330,338.5 330,379.0" stroke="#798F9E" fill="none" stroke-linejoin="round" stroke-width="1.35" stroke-dasharray="none"/>
+<polyline points="326,375.0 330,380.0 334,375.0" stroke="#798F9E" fill="none" stroke-linejoin="round" stroke-width="1.35" stroke-dasharray="none"/>
+<rect x="127.5" y="383.0" width="405" height="76" rx="13" fill="#FCE5E4" stroke="#D29696" stroke-width="1.08"/>
+<text x="228.00" y="418.20" fill="#873E4C" font-size="17.00" font-weight="700" textLength="204.00" lengthAdjust="spacingAndGlyphs">岭回归拟合下一周对数增量</text>
+<text x="178.71" y="436.38" fill="#233E54" font-size="12.00" font-weight="400" textLength="302.59" lengthAdjust="spacingAndGlyphs">平方误差之和 + 权重平方和，惩罚系数为 1，截距不惩罚</text>
+<polyline points="330,459.0 330,499.5" stroke="#798F9E" fill="none" stroke-linejoin="round" stroke-width="1.35" stroke-dasharray="none"/>
+<polyline points="326,495.5 330,500.5 334,495.5" stroke="#798F9E" fill="none" stroke-linejoin="round" stroke-width="1.35" stroke-dasharray="none"/>
+<rect x="127.5" y="503.5" width="405" height="76" rx="13" fill="#ECE9FA" stroke="#A297CF" stroke-width="1.08"/>
+<text x="236.50" y="538.71" fill="#5E4D91" font-size="17.00" font-weight="700" textLength="187.00" lengthAdjust="spacingAndGlyphs">线性预测并加回末周水平</text>
+<text x="243.45" y="556.88" fill="#233E54" font-size="12.00" font-weight="400" textLength="173.10" lengthAdjust="spacingAndGlyphs">预测对数水平 = u(t) + w · x + b</text>
+<polyline points="330,579.5 330,620.0" stroke="#798F9E" fill="none" stroke-linejoin="round" stroke-width="1.35" stroke-dasharray="none"/>
+<polyline points="326,616.0 330,621.0 334,616.0" stroke="#798F9E" fill="none" stroke-linejoin="round" stroke-width="1.35" stroke-dasharray="none"/>
+<rect x="127.5" y="624.0" width="405" height="76" rx="13" fill="#DFF4F0" stroke="#6EB4AA" stroke-width="1.08"/>
+<text x="253.50" y="659.21" fill="#086C67" font-size="17.00" font-weight="700" textLength="153.00" lengthAdjust="spacingAndGlyphs">下一周新增住院人数</text>
+<text x="219.47" y="677.38" fill="#233E54" font-size="12.00" font-weight="400" textLength="221.06" lengthAdjust="spacingAndGlyphs">预测值 = max{0, exp(预测对数水平) − 1}</text></svg>

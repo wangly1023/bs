@@ -1,0 +1,4 @@
+﻿split,first_target,last_target,n
+train,2022-04-02,2024-06-29,1180
+validation,2024-07-06,2025-06-28,520
+test,2025-07-05,2026-06-27,520
